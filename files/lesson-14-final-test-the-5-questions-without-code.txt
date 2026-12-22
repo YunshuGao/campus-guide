@@ -1,0 +1,5 @@
+MC	A page about bike parking has one main title, two smaller titles and some normal text. Which tags do you use, in that order?	h2, h1 and p	incorrect	h1, h2 and p	correct	h1, p and h2	incorrect	h1, h1 and p	incorrect
+MA	HTML gives a page its structure and CSS gives it its style. Which of these are jobs for HTML? Choose all that are true.	Saying that a line is a heading	correct	Making every heading green	incorrect	Saying that five lines are one list	correct	Putting a border around a picture	incorrect	Saying which page a link opens	correct
+FIB	Programs are built from sequence, selection and ____. The missing word means repeating steps with a loop, and it starts with i.	iteration	iterations
+TF	A variable is made with let inside a function. A line outside that function can use it too.	false
+MC	One button should change the heading and the paragraph at the same time. What do you write?	One function with two lines between its curly brackets	correct	Two functions with the same name	incorrect	The same id on the heading and the paragraph	incorrect	Two onclick attributes in the button	incorrect

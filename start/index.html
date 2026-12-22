@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here: lessons 9 and 10 | Make a Button Work</title>
+<meta name="description" content="Welcome page for lessons 9 and 10 of Build a Campus Guide: what you will make, your path, how your mark works and where to get help.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/look.css">
+<style>
+body{padding:18px 18px 48px}
+main p,main ul,main ol{max-width:none}
+main:focus{outline:none}
+summary:hover{background:var(--mist)}
+[style*="background:#10243E"] :focus-visible{outline-color:var(--code-1)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<main id="main" tabindex="-1">
+<div lang="en-AU" style="font-family:Hyperlegible,Verdana,Arial,sans-serif;font-size:1.1875rem;line-height:1.55;color:#10243E;max-width:56em;margin:0 auto;text-align:left">
+
+  <div style="background:#10243E;color:#FFFFFF;border-radius:4px;padding:1.6em 1.5em 1.8em">
+    <p style="margin:0 0 .5em;font-size:.94em"><a href="../index.html" style="color:#FFFFFF;display:inline-block;padding:.15em 0">Back to the course</a></p>
+    <h1 style="margin:0;font-size:2.3em;line-height:1.12;color:#FFFFFF">Make a Button Work</h1>
+    <p style="margin:.4em 0 0;font-size:1.2em;font-weight:bold;color:#FFFFFF">Lessons 9 and 10</p>
+    <p style="margin:1.1em 0 0;max-width:36em;color:#FFFFFF">Welcome. In about 45 minutes you will make a button that changes the words on a web page. You do not need to know any JavaScript yet.</p>
+  </div>
+
+  <h2 style="margin:1.75em 0 .55em;font-size:1.5em;line-height:1.2;color:#10243E">What you will make</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:1em">
+    <div style="flex:1 1 15em;min-width:0">
+      <p style="margin:0 0 .4em">Before the press</p>
+      <div role="img" aria-label="Picture of a small web page. The heading says Press the button. Under it is a yellow button that says Is the library open?" style="background:#EAF1F7;border-radius:4px;padding:1.4em 1.3em 1.5em">
+        <p style="margin:0 0 .5em;font-size:1.65em;line-height:1.2;font-weight:bold">Press the button</p>
+        <span style="display:inline-block;background:#FFC72C;color:#10243E;border:2px solid #10243E;border-bottom-width:6px;border-radius:10px;padding:.55em 1em .45em;font-weight:bold">Is the library open?</span>
+      </div>
+    </div>
+    <div style="flex:1 1 15em;min-width:0">
+      <p style="margin:0 0 .4em">After the press</p>
+      <div role="img" aria-label="Picture of the same page after the press. The heading now says Yes, until 8 pm." style="background:#EAF1F7;border-radius:4px;padding:1.4em 1.3em 1.5em">
+        <p style="margin:0 0 .5em;font-size:1.65em;line-height:1.2;font-weight:bold">Yes, until 8 pm</p>
+        <span style="display:inline-block;background:#FFC72C;color:#10243E;border:2px solid #10243E;border-bottom-width:6px;border-radius:10px;padding:.55em 1em .45em;font-weight:bold">Is the library open?</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin:1.75em 0 .55em;font-size:1.5em;line-height:1.2;color:#10243E">By the end you can</h2>
+  <ol style="margin:0;padding:0 0 0 1.5em">
+    <li style="margin:0 0 .5em;padding-left:.3em">Name the three parts that make a button work.</li>
+    <li style="margin:0 0 .5em;padding-left:.3em">Find and fix the reason a button does nothing.</li>
+    <li style="margin:0;padding-left:.3em">Write a function that changes the words on a page.</li>
+  </ol>
+  <p style="margin:1.2em 0 .6em">You will meet the three parts in every step, always with the same number and colour.</p>
+  <ul style="margin:0;padding:0;list-style:none" role="list">
+    <li style="display:flex;gap:.7em;align-items:baseline;margin:0 0 .5em"><span style="display:inline-block;width:1.7em;height:1.7em;line-height:1.55em;box-sizing:border-box;border:2px solid #10243E;border-radius:50%;background:#FFC72C;color:#10243E;font-weight:bold;text-align:center">1</span><span style="flex:1 1 0;min-width:0"><strong>Button:</strong> it calls the function.</span></li>
+    <li style="display:flex;gap:.7em;align-items:baseline;margin:0 0 .5em"><span style="display:inline-block;width:1.7em;height:1.7em;line-height:1.55em;box-sizing:border-box;border:2px solid #1B57B0;border-radius:50%;background:#1B57B0;color:#FFFFFF;font-weight:bold;text-align:center">2</span><span style="flex:1 1 0;min-width:0"><strong>Function:</strong> it holds the steps and runs them.</span></li>
+    <li style="display:flex;gap:.7em;align-items:baseline;margin:0 0 .5em"><span style="display:inline-block;width:1.7em;height:1.7em;line-height:1.55em;box-sizing:border-box;border:2px solid #96206B;border-radius:50%;background:#96206B;color:#FFFFFF;font-weight:bold;text-align:center">3</span><span style="flex:1 1 0;min-width:0"><strong>Id:</strong> it tells the code which part of the page to change.</span></li>
+  </ul>
+
+  <h2 style="margin:1.75em 0 .55em;font-size:1.5em;line-height:1.2;color:#10243E">Your path</h2>
+  <p style="margin:0 0 1em">Six steps, about 45 minutes. Do them in order. You can stop after any step and come back.</p>
+  <ol style="margin:0;padding:0 0 0 1.5em">
+    <li style="padding:.75em 0 .95em .3em;border-top:2px solid #C3D0DD;font-size:1.2em;font-weight:bold">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1em"><span>Start here</span> <span style="font-size:.86em;font-weight:normal">3 minutes</span></div>
+      <p style="margin:.15em 0 .6em;font-size:.84em;font-weight:normal">You are on this page now.</p>
+      <div aria-hidden="true" style="height:.4em;background:#EAF1F7"><div style="height:.4em;width:20%;background:#10243E"></div></div>
+    </li>
+    <li style="padding:.75em 0 .95em .3em;border-top:2px solid #C3D0DD;font-size:1.2em;font-weight:bold">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1em"><span><a href="../video/index.html" style="color:#1B57B0">Watch</a></span> <span style="font-size:.86em;font-weight:normal">2 minutes</span></div>
+      <p style="margin:.15em 0 .6em;font-size:.84em;font-weight:normal">See one press from start to finish. The video has captions and a transcript.</p>
+      <div aria-hidden="true" style="height:.4em;background:#EAF1F7"><div style="height:.4em;width:13%;background:#10243E"></div></div>
+    </li>
+    <li style="padding:.75em 0 .95em .3em;border-top:2px solid #C3D0DD;font-size:1.2em;font-weight:bold">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1em"><span><a href="../learn/index.html" style="color:#1B57B0">Learn</a></span> <span style="font-size:.86em;font-weight:normal">8 minutes</span></div>
+      <p style="margin:.15em 0 .6em;font-size:.84em;font-weight:normal">A short lesson on the three parts, and why a button does nothing.</p>
+      <div aria-hidden="true" style="height:.4em;background:#EAF1F7"><div style="height:.4em;width:53%;background:#10243E"></div></div>
+    </li>
+    <li style="padding:.75em 0 .95em .3em;border-top:2px solid #C3D0DD;font-size:1.2em;font-weight:bold">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1em"><span><a href="../h5p/practise/index.html" style="color:#1B57B0">Practise</a></span> <span style="font-size:.86em;font-weight:normal">7 minutes</span></div>
+      <p style="margin:.15em 0 .6em;font-size:.84em;font-weight:normal">Short questions with feedback. Try them as often as you like.</p>
+      <div aria-hidden="true" style="height:.4em;background:#EAF1F7"><div style="height:.4em;width:47%;background:#10243E"></div></div>
+    </li>
+    <li style="padding:.75em 0 .95em .3em;border-top:2px solid #C3D0DD;font-size:1.2em;font-weight:bold">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1em"><span><a href="../lab/index.html" style="color:#1B57B0">Build</a></span> <span style="font-size:.86em;font-weight:normal">15 minutes</span></div>
+      <p style="margin:.15em 0 .6em;font-size:.84em;font-weight:normal">Fix a button, then write a function yourself in the code lab.</p>
+      <div aria-hidden="true" style="height:.4em;background:#EAF1F7"><div style="height:.4em;width:100%;background:#10243E"></div></div>
+    </li>
+    <li style="padding:.75em 0 .95em .3em;border-top:2px solid #C3D0DD;font-size:1.2em;font-weight:bold">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1em"><span><a href="../check/index.html" style="color:#1B57B0">Check</a></span> <span style="font-size:.86em;font-weight:normal">10 minutes</span></div>
+      <p style="margin:.15em 0 .6em;font-size:.84em;font-weight:normal">Answer a short test, then make a small web page of your own.</p>
+      <div aria-hidden="true" style="height:.4em;background:#EAF1F7"><div style="height:.4em;width:67%;background:#10243E"></div></div>
+    </li>
+  </ol>
+
+  <h2 style="margin:1.75em 0 .55em;font-size:1.5em;line-height:1.2;color:#10243E">How your mark works</h2>
+  <p style="margin:0 0 .9em">Steps 1 to 4 have no mark. They get you ready. Three things count.</p>
+  <dl style="margin:0">
+    <dt style="border-top:2px solid #C3D0DD;padding:.7em 0 0;font-weight:bold">Code lab, step 5</dt>
+    <dd style="margin:0;padding:0 0 .8em;max-width:40em">You get marks for each task you finish. Check your code as many times as you like. A wrong try does not take marks away.</dd>
+    <dt style="border-top:2px solid #C3D0DD;padding:.7em 0 0;font-weight:bold">Test, step 6</dt>
+    <dd style="margin:0;padding:0 0 .8em;max-width:40em">Ten questions on the three parts and the usual mistakes.</dd>
+    <dt style="border-top:2px solid #C3D0DD;padding:.7em 0 0;font-weight:bold">Small web page, step 6</dt>
+    <dd style="margin:0;padding:0;max-width:40em">You make one page with a button that works. It is marked with a rubric. Read the rubric before you start.</dd>
+  </dl>
+
+  <h2 style="margin:1.75em 0 .55em;font-size:1.5em;line-height:1.2;color:#10243E">If you need something</h2>
+  <details style="border-top:2px solid #C3D0DD">
+    <summary style="padding:.85em 0;font-size:1.1em;font-weight:bold;cursor:pointer">Your button does nothing?</summary>
+    <div style="padding:0 0 1.2em;max-width:42em">
+      <p style="margin:0 0 .6em">Check these in order.</p>
+      <ol style="margin:0;padding:0 0 0 1.5em">
+        <li style="margin:0 0 .4em;padding-left:.3em">The name in onclick and the name of the function are the same.</li>
+        <li style="margin:0 0 .4em;padding-left:.3em">Capital letters match too. Check and check are two different names.</li>
+        <li style="margin:0 0 .4em;padding-left:.3em">The id is on the page, and the function spells it the same way.</li>
+        <li style="margin:0;padding-left:.3em">Every quote mark and every bracket has a partner.</li>
+      </ol>
+      <p style="margin:.8em 0 0">Still stuck? On a computer, press F12 and choose Console. The browser lists the mistakes it found, with the line number.</p>
+    </div>
+  </details>
+  <details style="border-top:2px solid #C3D0DD">
+    <summary style="padding:.85em 0;font-size:1.1em;font-weight:bold;cursor:pointer">Captions, keyboard and screen readers</summary>
+    <div style="padding:0 0 1.2em;max-width:42em">
+      <p style="margin:0">The video has captions and a transcript. You can do every step with a keyboard: Tab moves, Enter or Space presses. Right and wrong are always said in words, not only shown in colour. If a step does not work for you, tell your teaching team and ask for another way to do it.</p>
+    </div>
+  </details>
+  <details style="border-top:2px solid #C3D0DD;border-bottom:2px solid #C3D0DD">
+    <summary style="padding:.85em 0;font-size:1.1em;font-weight:bold;cursor:pointer">Getting help</summary>
+    <div style="padding:0 0 1.2em;max-width:42em">
+      <p style="margin:0">Ask in the class discussion. Paste the line you are stuck on, then say what you did, what you expected and what happened. Other students will have the same question. For anything private, email your teaching team.</p>
+    </div>
+  </details>
+
+  <p style="margin:2em 0 0"><a href="../video/index.html" style="display:inline-block;background:#10243E;color:#FFFFFF;border-radius:10px;padding:.75em 1.2em;font-weight:bold;text-decoration:none">Go to step 2: Watch</a></p>
+
+</div>
+</main>
+</body>
+</html>

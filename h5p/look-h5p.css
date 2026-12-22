@@ -1,0 +1,61 @@
+/* The same look as the rest of the module, set through H5P's own theme values. */
+@font-face{font-family:"Hyperlegible";src:url("../assets/fonts/hyperlegible.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Hyperlegible Mono";src:url("../assets/fonts/hyperlegible-mono.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --h5p-theme-font-name:"Hyperlegible","Segoe UI",Verdana,sans-serif!important;
+  --h5p-theme-main-cta-base:#1B57B0!important; --h5p-theme-main-cta-light:#164A97!important; --h5p-theme-main-cta-dark:#133F80!important;
+  --h5p-theme-contrast-cta:#FFFFFF!important; --h5p-theme-contrast-cta-white:#1B57B0!important; --h5p-theme-contrast-cta-light:#EAF1F7!important; --h5p-theme-focus:#1B57B0!important;
+  --h5p-theme-secondary-cta-base:#FFFFFF!important; --h5p-theme-secondary-cta-light:#EAF1F7!important; --h5p-theme-secondary-cta-dark:#C3D0DD!important; --h5p-theme-secondary-contrast-cta:#10243E!important; --h5p-theme-secondary-contrast-cta-hover:#10243E!important;
+  --h5p-theme-text-primary:#10243E!important; --h5p-theme-text-secondary:#10243E!important; --h5p-theme-text-third:#44566B!important; --h5p-theme-stroke-1:#5B6F86!important;
+  --h5p-theme-alternative-light:#F4F8FB!important; --h5p-theme-alternative-base:#EAF1F7!important; --h5p-theme-alternative-dark:#D3DFEA!important; --h5p-theme-alternative-darker:#5B6F86!important; --h5p-theme-background:#FFFFFF!important; --h5p-theme-ui-base:#FFFFFF!important;
+  --h5p-theme-feedback-correct-main:#0A6640!important; --h5p-theme-feedback-correct-secondary:#E2F4EA!important; --h5p-theme-feedback-correct-third:#0A6640!important;
+  --h5p-theme-feedback-incorrect-main:#A01919!important; --h5p-theme-feedback-incorrect-secondary:#FBEAE8!important; --h5p-theme-feedback-incorrect-third:#A01919!important;
+}
+.h5p-content,.h5p-content button,.h5p-content input,.h5p-content textarea,.h5p-content .ui-draggable,.h5p-content .h5p-theme-button{font-family:"Hyperlegible","Segoe UI",Verdana,sans-serif}
+/* The main button looks like the press button in the lesson. */
+.h5p-content .h5p-theme-primary-cta{background:#FFC72C;color:#10243E;border:2px solid #10243E;border-bottom-width:6px;border-radius:10px;font-weight:650}
+.h5p-content .h5p-theme-primary-cta:hover:not(:disabled){background:#FFD355;border-color:#10243E}
+.h5p-content .h5p-theme-primary-cta:active:not(:disabled){background:#FFC72C;color:#10243E;border-color:#10243E;border-bottom-width:2px;margin-top:4px}
+.h5p-content .h5p-theme-primary-cta:disabled{background:#EAF1F7;color:#44566B;border-color:#5B6F86;opacity:1}
+.h5p-content .h5p-theme-secondary-cta,.h5p-content .h5p-theme-nav-button{background:#fff;color:#10243E;border:2px solid #10243E;border-radius:10px}
+.h5p-content .h5p-theme-secondary-cta:hover:not(:disabled),.h5p-content .h5p-theme-nav-button:hover:not(:disabled){background:#EAF1F7;color:#10243E;border-color:#10243E}
+.h5p-content .h5p-theme-secondary-cta:active:not(:disabled),.h5p-content .h5p-theme-nav-button:active:not(:disabled){background:#C3D0DD;color:#10243E;border-color:#10243E}
+.h5p-content .h5p-theme-nav-button:disabled{color:#44566B;border-color:#5B6F86;opacity:1}
+.h5p-content .h5p-theme-button:focus-visible{outline:3px solid #1B57B0;outline-offset:3px}
+/* Code keeps its look: one dark panel, one fixed-width font. */
+.h5p-content pre,.h5p-content code{font-family:"Hyperlegible Mono",Consolas,monospace!important}
+.h5p-content pre{margin:.9rem 0;background:none;border:0;padding:0;white-space:normal}
+.h5p-content pre>code{display:block;background:#10243E!important;color:#F4F8FC!important;border:0!important;border-radius:4px!important;padding:.9rem 1rem!important;font-size:.95rem;font-weight:450;line-height:1.55!important;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.h5p-content p>code,.h5p-content div>code{background:none;padding:0}
+/* Flat panels, as in the lesson. */
+.h5p-content .question-container,.h5p-content .h5p-navigation,.h5p-content .h5p-column-box-container,.h5p-content .h5p-interactive-book-status-side,.h5p-content .h5p-interactive-book-navigation{box-shadow:none!important}
+.h5p-content .h5p-interactive-book-navigation{border-right:1px solid #C3D0DD}
+/* The start panel of the video. */
+.h5p-content .h5p-splash{background:#10243E!important;border:0}
+.h5p-content .h5p-splash-title,.h5p-content .h5p-splash-description{font-family:"Hyperlegible","Segoe UI",Verdana,sans-serif!important}
+.h5p-content .h5p-splash-title{font-weight:700}
+/* Reading comfort: normal line height, feedback at body size, and the whole result list in view. */
+.h5p-content .h5p-question-introduction,.h5p-content .h5p-question-introduction p{line-height:1.35}
+.h5p-content .h5p-feedback-text,.h5p-content .h5p-feedback-dialog .h5p-feedback-inner,.h5p-content .h5p-question-feedback-content-text{font-size:1rem;line-height:1.45}
+.h5p-content .h5p-theme-results-list{max-height:none!important;overflow:visible!important}
+.h5p-content .h5p-theme-results-list-container{box-shadow:none!important;border:1px solid #5B6F86}
+.h5p-content .h5p-theme-results-banner .h5p-theme-pattern,.h5p-content .h5p-theme-result-screen .h5p-theme-pattern{background-color:#10243E}
+.h5p-content .h5p-theme-results-list-item *{word-break:normal!important;overflow-wrap:anywhere}
+.h5p-content .h5p-theme-results-list-heading,.h5p-content .h5p-theme-results-list-container *{background-image:none!important;box-shadow:none!important}
+.h5p-content .h5p-true-false-answers{gap:.6rem}
+.h5p-content .h5p-navigation .progress-text,.h5p-content .h5p-navigation .progress-container{white-space:nowrap!important}
+.h5p-content .h5p-essay .h5p-question-introduction ul{font-weight:400;font-size:1rem;margin:.4rem 0 0}
+.h5p-content [class*="h5p-interactive-book-summary"]{box-shadow:none!important}
+.h5p-content .h5p-interactive-book-summary-progress-container{border:1px solid #C3D0DD}
+:root{--h5p-theme-feedback-neutral-main:#6B4E00!important;--h5p-theme-feedback-neutral-secondary:#FFF6DC!important;--h5p-theme-feedback-neutral-third:#6B4E00!important}
+/* Phones: less empty space at the sides, so code and labels fit. */
+@media (max-width:560px){
+  .h5p-content .question-container{margin-left:2px!important;margin-right:2px!important;padding-left:.2rem!important;padding-right:.2rem!important}
+  .h5p-content .h5p-question-content,.h5p-content .h5p-question-introduction,.h5p-content .h5p-question-feedback,.h5p-content .h5p-question-buttons{margin-left:.5rem!important;margin-right:.5rem!important}
+  .h5p-content .h5p-blanks .h5p-question-content,.h5p-content .h5p-drag-text .h5p-question-content{padding-left:.6rem!important;padding-right:.6rem!important}
+  .h5p-content .h5p-interactive-book-content{margin-left:.2rem!important;margin-right:.2rem!important}
+  .h5p-content .h5p-column-box-container{margin-left:.2rem!important;margin-right:.2rem!important;padding-left:.35rem!important;padding-right:.35rem!important}
+  .h5p-content .h5p-question-content.h5p-radio,.h5p-content .h5p-question-content.h5p-check{padding-left:.3rem!important;padding-right:.3rem!important}
+  .h5p-content pre>code{font-size:.84rem;padding:.7rem .75rem!important}
+  .h5p-content .h5p-blanks code{font-size:.84rem;overflow-wrap:anywhere}
+}

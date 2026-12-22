@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch: one press from start to finish | Make a Button Work</title>
+<meta name="description" content="A 74 second captioned video with a transcript: the three parts that make a button work.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top on-ink"><div class="wrap top-in"><div><p class="module"><a href="../start/index.html">Make a Button Work</a></p><h1>Watch: one press from start to finish</h1></div><p class="top-side">Lessons 9 and 10, step 2 of 6<br>About 2 minutes</p></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section><h2>Before you watch</h2>
+<fieldset id="guess"><legend>A page has a button, but no function yet. What happens when someone presses the button?</legend>
+<label class="opt"><input type="radio" name="g" value="a"><span>Nothing changes on the page.</span></label>
+<label class="opt"><input type="radio" name="g" value="b"><span>The browser shows an error message on the page.</span></label>
+<label class="opt"><input type="radio" name="g" value="c"><span>The page loads again.</span></label>
+<div id="guess-fb" role="status"></div></fieldset></section>
+<section><h2>Watch</h2><p>One press, from start to finish. The video is 1 minute 14 seconds long and has captions.</p>
+<video id="film" controls preload="metadata" poster="poster.png" style="margin-top:1rem"><source src="make-a-button-work.mp4" type="video/mp4"><track kind="captions" src="make-a-button-work.vtt" srclang="en" label="English" default>Your browser cannot play this video. Read the transcript below.</video>
+<h3 id="jump">Go to a part of the video</h3><ul class="scenes" aria-labelledby="jump"><li><button type="button" data-t="0">0:00 This button does nothing yet</button></li><li><button type="button" data-t="5.24">0:05 The three parts</button></li><li><button type="button" data-t="11.17">0:11 Part one: the button</button></li><li><button type="button" data-t="20.49">0:20 Part two: the function</button></li><li><button type="button" data-t="29.18">0:29 Part three: the id</button></li><li><button type="button" data-t="40.82">0:40 Press the button</button></li><li><button type="button" data-t="50.29">0:50 If nothing happens</button></li><li><button type="button" data-t="66.22">1:06 Your turn</button></li></ul></section>
+<section><h2>Transcript</h2><p>Everything that is said, and everything that is shown, in words.</p><div class="script"><div><h3>1. This button does nothing yet (0:00 to 0:05)</h3><dl><dt>Seen:</dt><dd>The pointer presses the yellow button twice. The sign still says Press the button. A note under the button says Nothing happens.</dd><dt>Said:</dt><dd>This button does nothing yet. Let&#x27;s give it a job.</dd></dl></div><div><h3>2. The three parts (0:05 to 0:11)</h3><dl><dt>Seen:</dt><dd>Three labels appear at the top, one at a time: 1 Button calls, 2 Function runs, 3 Id marks the part to change.</dd><dt>Said:</dt><dd>A working button needs three parts: a button, a function and an id.</dd></dl></div><div><h3>3. Part one: the button (0:11 to 0:20)</h3><dl><dt>Seen:</dt><dd>Line 2 of the code changes. onclick=&quot;check()&quot; is typed inside the button tag. A yellow box goes around it, with the label 1 calls check.</dd><dt>Said:</dt><dd>Part one is the button. onclick is the call. It says: when someone presses me, run check.</dd></dl></div><div><h3>4. Part two: the function (0:20 to 0:29)</h3><dl><dt>Seen:</dt><dd>Lines 6 to 11 are typed: a script tag, then function check() { }. A blue box goes around the function, with the label 2 holds the steps. Then the name check is marked in line 2 and in line 7, with the label 2 called check.</dd><dt>Said:</dt><dd>Part two is the function. It holds the steps, and it has a name. This one is called check.</dd></dl></div><div><h3>5. Part three: the id (0:29 to 0:41)</h3><dl><dt>Seen:</dt><dd>id=&quot;sign&quot; is typed inside the heading tag in line 1, with the label 3 sign. Then lines 8 and 9 are typed inside the function: document.getElementById(&quot;sign&quot;).textContent = &quot;Yes, until 8 pm&quot;; The word sign in line 8 is marked too, with the label 3 finds sign.</dd><dt>Said:</dt><dd>Part three is the id. The heading&#x27;s id is sign. Inside the function, the code finds sign and changes its words.</dd></dl></div><div><h3>6. Press the button (0:41 to 0:50)</h3><dl><dt>Seen:</dt><dd>The pointer presses the button. The labels at the top light up in order: 1, 2, 3. The matching code is marked each time. The sign changes to Yes, until 8 pm.</dd><dt>Said:</dt><dd>Press the button. The button calls. The function runs. The sign changes.</dd></dl></div><div><h3>7. If nothing happens (0:50 to 1:06)</h3><dl><dt>Seen:</dt><dd>Line 2 now says Check() with a capital C. The pointer presses the button and a note says Nothing happens. The view moves closer to the code. Check in line 2 is marked capital C. check in line 7 is marked small c. The capital C is replaced with a small c, and both names are marked in green with the label names match. The pointer presses the button again and the sign changes to Yes, until 8 pm.</dd><dt>Said:</dt><dd>If nothing happens, check the names first. The button calls Check, with a capital C. The function is called check. They must match exactly.</dd></dl></div><div><h3>8. Your turn (1:06 to 1:14)</h3><dl><dt>Seen:</dt><dd>The words Yes, until 8 pm in line 9 are selected and replaced with Open late tonight, with the label your words. The pointer presses the button. The sign says Open late tonight.</dd><dt>Said:</dt><dd>Now it&#x27;s your turn. Open the practice, and make the sign say something of your own.</dd></dl></div><div><h3>The finished code</h3><pre class="code" tabindex="0" aria-label="The finished code">&lt;h1 id=&quot;sign&quot;&gt;Press the button&lt;/h1&gt;
+&lt;button onclick=&quot;check()&quot;&gt;
+  Is the library open?
+&lt;/button&gt;
+
+&lt;script&gt;
+function check() {
+  document.getElementById(&quot;sign&quot;)
+    .textContent = &quot;Yes, until 8 pm&quot;;
+}
+&lt;/script&gt;</pre></div></div></section>
+<p class="next row"><a class="btn" href="../learn/index.html">Next: Learn</a><a class="btn quiet" href="../h5p/watch/index.html">Watch again with questions</a></p>
+<details class="team"><summary>For the course team: how this is set up in Blackboard</summary><p><b>In Blackboard.</b> The video is added to the lesson page with its captions file. The version with questions is an H5P interactive video, added through the H5P tool so the score goes to the gradebook.</p><p><b>Made for Camtasia.</b> The editing kit holds the screen recording without callouts, the narration, the captions and the script with every callout and its time. The narration in this draft is a computer voice. A recorded voice replaces it in the final edit.</p><p><b>Access.</b> Captions, a transcript that also describes what is shown, and buttons that jump to each part.</p></details>
+</main>
+<footer class="wrap foot"><p>Build a Campus Guide: 15 lessons in web development. A learning design sample by Yunshu Gao.</p><p><a href="../index.html">Course home</a></p></footer>
+<script>
+(function () {
+  var says = { a: ['good', 'Right.', 'A button does nothing by itself. Watch how a function gives it a job.'], b: ['bad', 'Not quite.', 'The browser does not complain. The page stays the same, which is why this problem is hard to see.'], c: ['bad', 'Not quite.', 'The page does not load again. Nothing happens at all. Watch what is missing.'] };
+  document.getElementById('guess').addEventListener('change', function (e) { var s = says[e.target.value]; document.getElementById('guess-fb').innerHTML = '<div class="fb ' + s[0] + '" style="margin-top:.6rem"><b>' + s[1] + '</b> ' + s[2] + '</div>'; });
+  var v = document.getElementById('film'), bs = document.querySelectorAll('.scenes button');
+  Array.prototype.forEach.call(bs, function (b) { b.addEventListener('click', function () { v.currentTime = +b.getAttribute('data-t') + 0.05; v.play(); }); });
+  v.addEventListener('timeupdate', function () { var now = null; Array.prototype.forEach.call(bs, function (b) { if (v.currentTime >= +b.getAttribute('data-t')) now = b; b.removeAttribute('aria-current'); }); if (now && v.currentTime > 0) now.setAttribute('aria-current', 'true'); });
+})();
+</script>
+</body>
+</html>

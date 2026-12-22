@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn: how a button calls a function | Make a Button Work</title>
+<meta name="description" content="An 8 minute lesson for people who have never coded: the three parts that make a button work, and why a button does nothing.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/look.css">
+<style>
+/* Yellow is kept for one thing only: the button the lesson is about. The lesson's own controls are navy or white. */
+[hidden]{display:none!important}
+.wrap{max-width:62rem;margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.top{background:var(--ink);color:#fff}
+.top-in{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:flex-end;justify-content:space-between;padding-block:1.6rem 1.7rem}
+.top a{color:#fff}
+.module{font-size:1rem;color:var(--code-dim);margin-bottom:.55rem}
+.module a{display:inline-block;padding:.15rem 0}
+.top-side{display:grid;gap:.5rem;justify-items:start;font-size:1rem;color:var(--code-dim)}
+
+/* Switch for reviewers */
+.sw{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;background:none;border:0;padding:0 .1rem;color:var(--code-dim);font:500 1rem/1.2 var(--sans);cursor:pointer;text-align:left}
+.sw:hover{color:#fff}
+.sw .track{flex:none;width:2.6rem;height:1.4rem;border:2px solid currentColor;border-radius:1rem;position:relative}
+.sw .track::after{content:"";position:absolute;top:50%;left:.2rem;width:.85rem;height:.85rem;margin-top:-.425rem;border-radius:50%;background:currentColor;transition:transform .15s}
+.sw[aria-checked=true]{color:#fff}
+.sw[aria-checked=true] .track{background:#fff;border-color:#fff}
+.sw[aria-checked=true] .track::after{background:var(--ink);transform:translateX(1.12rem)}
+.sw .state::after{content:"Off"}
+.sw[aria-checked=true] .state::after{content:"On"}
+.tag{display:none}
+.names .tag{display:flex;flex-wrap:wrap;gap:.1rem .8rem;max-width:none;margin:0 0 1.1rem;padding:.4rem .8rem;background:var(--mist);border-left:5px solid var(--ink);font-size:1rem}
+.names .tag b{font-weight:720}
+
+.block{padding-block:2.7rem 0}
+.block>h2+p,.block>p+p{margin-top:.7rem}
+.block>p{font-size:1.18rem}
+main{padding-bottom:3.5rem}
+h2:focus{outline:none}
+.act{margin-top:1.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;max-width:none}
+.btn.ink{background:var(--ink);color:#fff;border-width:2px;padding:.62em 1.1em}
+.btn.ink:hover{background:#1D3A61}
+.btn.ink:active{margin-top:0;background:#000}
+.fb p{margin:0}
+.note{min-height:1.6em}
+
+/* 2 The working sign */
+.door{background:var(--mist);padding:clamp(1.3rem,4.5vw,2.8rem);border-radius:4px;display:grid;gap:1.4rem;justify-items:start}
+.door .sign{margin:0;font-size:clamp(1.9rem,1.1rem + 3.9vw,3.4rem);line-height:1.12;letter-spacing:-.015em;font-weight:740}
+.door .btn{font-size:clamp(1.1rem,1rem + .7vw,1.4rem)}
+.after{margin-top:1rem;gap:.7rem 1.2rem;min-height:3.1rem}
+
+/* 3 Labelled graphic: the numbers sit beside the line they explain */
+.lines{padding:1rem 1.1rem 1.1rem .8rem;overflow:visible;white-space:normal;border-radius:4px 4px 0 0}
+.ln{display:grid;grid-template-columns:3.1rem minmax(0,1fr);align-items:center;min-height:2.55rem}
+.ln code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2ch;text-indent:-2ch;line-height:1.55;font-size:1rem}
+.ln code.in{padding-left:4ch;text-indent:-4ch}
+.whole{white-space:nowrap}
+.mk{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--code-bg);font:780 1.1rem/1 var(--sans);color:var(--ink);cursor:pointer;padding:0}
+.mk.p1{background:var(--code-1);color:var(--ink)} .mk.p2{background:var(--code-2);color:var(--ink)} .mk.p3{background:var(--code-3);color:var(--ink)}
+.mk:hover{border-color:#fff}
+.mk[aria-expanded=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}
+.code [data-p]{border-radius:3px;transition:background-color .18s,color .18s,box-shadow .18s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.code .p1.on{background:var(--code-1);color:var(--code-bg);box-shadow:0 0 0 2px var(--code-1)}
+.code .p2.on{background:var(--code-2);color:var(--code-bg);box-shadow:0 0 0 2px var(--code-2)}
+.code .p3.on{background:var(--code-3);color:var(--code-bg);box-shadow:0 0 0 2px var(--code-3)}
+.cards{border:2px solid var(--ink);border-top:0;border-radius:0 0 4px 4px;padding:1.15rem 1.2rem 1.25rem}
+.cards ol{list-style:none;padding:0;max-width:none;display:grid;gap:1.2rem}
+.cards li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem .8rem;align-items:start}
+.cards li>*{grid-column:2}
+.cards li>.part{grid-column:1;grid-row:1;margin-top:.02rem}
+.cards h3,.told h3{font-size:1.25rem;line-height:1.4}
+.js .cards{min-height:11.2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.cards .row{margin-top:0}
+
+/* 4 Process */
+.trail{list-style:none;padding:0;max-width:none;display:flex;flex-wrap:wrap;gap:.3rem 1.8rem;margin-bottom:.8rem}
+.trail button{display:flex;align-items:center;gap:.55rem;min-height:48px;background:none;border:0;border-bottom:5px solid transparent;padding:.2rem .1rem .3rem;font:600 1.15rem/1.2 var(--sans);color:var(--muted);cursor:pointer}
+.trail button:hover{border-color:var(--line);color:var(--ink)}
+.trail button[aria-current]{color:var(--ink);border-color:var(--ink);font-weight:740}
+.pair{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+.pair>*{min-width:0;border-radius:0}
+.pair .code{white-space:normal;overflow:visible;padding-block:1.1rem}
+.pair .code code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2ch;text-indent:-2ch;font-size:.92rem;line-height:1.95;min-height:1.95em}
+.pair .code code.in{padding-left:4ch;text-indent:-4ch}
+.pair .sign-page{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:1.6rem}
+.pair .sign{display:inline-block;padding:.05em .18em;margin:0 0 .75rem -.18em;border-radius:3px;border:3px solid transparent}
+.pair .sign.new{border-color:var(--plum)}
+.keycap{pointer-events:none}
+.keycap.down{border-bottom-width:2px;margin-top:4px;background:#FFE08A;box-shadow:0 0 0 5px var(--signal)}
+.told{margin-top:1rem;min-height:4.6rem}
+#stepnav{margin-top:.9rem}
+.told h3{display:flex;gap:.6rem;align-items:center}
+.told p{margin-top:.2rem}
+
+/* 5 Continue */
+.go{margin-top:2.6rem;padding-top:2rem;border-top:2px solid var(--line)}
+.js .later:not(.open){display:none}
+
+/* 6 Multiple choice */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:680;font-size:1.18rem;padding:0;margin-bottom:.7rem;max-width:62ch}
+.opt{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem .85rem;margin-bottom:.55rem;border:2px solid var(--line);border-radius:4px;max-width:46rem;cursor:pointer}
+.opt:hover{border-color:var(--edge)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--mist)}
+.opt input{flex:none;width:1.3rem;height:1.3rem;margin:.18rem 0 0;accent-color:var(--ink)}
+#quiz .fb{margin-top:1rem}
+
+/* 7 Flashcards: keys you turn over */
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;list-style:none;padding:0;max-width:none}
+.deck li{display:grid}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;width:100%;min-height:13.4rem;text-align:left;padding:1.05rem 1rem;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-bottom-width:6px;border-radius:10px;font:400 1.08rem/1.42 var(--sans);cursor:pointer}
+.card:hover{background:var(--mist)}
+.card .word{font:700 1.3rem/1.2 var(--mono);overflow-wrap:anywhere}
+.card .ask{color:var(--muted);font-size:1rem}
+.card[aria-expanded=true]{justify-content:flex-start;gap:.6rem;background:var(--mist);border-bottom-width:2px;margin-top:4px;min-height:calc(13.4rem - 4px)}
+.card[aria-expanded=true] .word{font-size:1.05rem}
+.turn{animation:turn .2s ease-out}
+@keyframes turn{from{transform:scaleX(.08)}to{transform:none}}
+
+/* 8 Accordion */
+.acc{border-top:2px solid var(--ink);max-width:none}
+.acc details{border-bottom:2px solid var(--line)}
+.acc details[open]{border-color:var(--ink)}
+.acc summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:3.4rem;padding:.65rem .2rem;font-weight:680;font-size:1.2rem;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:hover{background:var(--mist)}
+.acc summary::after{content:"+";flex:none;font:500 1.9rem/1 var(--sans);width:1.6rem;text-align:center}
+.acc details[open]>summary::after{content:"\2212"}
+.acc .in-acc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem 1.8rem;padding:.3rem .2rem 1.6rem;align-items:start}
+.acc .in-acc.one{grid-template-columns:minmax(0,1fr)}
+.acc .code{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;font-size:1rem;padding:.85rem 1rem}
+.acc .code u{text-decoration-thickness:3px;text-underline-offset:5px}
+.acc p+p{margin-top:.6rem}
+
+/* 9 Sorting */
+.now{display:flex;flex-direction:column;gap:.35rem;justify-content:center;min-height:7.2rem;padding:1.1rem 1.2rem;background:var(--paper);border:2px solid var(--ink);border-bottom-width:6px;border-radius:10px;max-width:none;position:relative;z-index:1;touch-action:auto;user-select:none;-webkit-user-select:none}
+.now.can-drag{cursor:grab}
+.now.held{cursor:grabbing;background:var(--mist)}
+.now .count{color:var(--muted);font-size:1rem}
+.now .what{font-size:clamp(1.05rem,.95rem + .6vw,1.3rem);line-height:1.5}
+.now .what code{font-weight:600;overflow-wrap:anywhere}
+.back{animation:back .28s linear}
+@keyframes back{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.piles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.pile{min-height:4.6rem;font-size:1.25rem;text-align:center;border-radius:4px}
+.pile.over{background:var(--mist);outline:3px dashed var(--ink);outline-offset:3px}
+.sorted{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.sorted h3{font-size:1.1rem}
+.sorted ul{list-style:none;padding:0;max-width:none}
+.sorted li{font-size:1rem;line-height:1.45;padding:.65rem 0;border-top:2px solid var(--line);margin-top:.5rem}
+.sorted li code{font-weight:600;overflow-wrap:anywhere}
+.sorted li span{display:block;color:var(--muted)}
+#sortfb{margin-top:1rem;min-height:5.4rem}
+
+/* 10 Line to remember */
+.keep ol{list-style:none;padding:0;max-width:none;display:grid;gap:.55rem;font-weight:720;font-size:clamp(1.55rem,1.05rem + 2.3vw,2.6rem);line-height:1.2;letter-spacing:-.012em}
+.keep li{display:flex;align-items:center;gap:.65em}
+.keep .part{font-size:.68em;flex:none}
+.keep p{margin-top:1.2rem}
+
+.foot{padding-bottom:2.2rem;color:var(--muted);font-size:1rem}
+.foot p{max-width:none;border-top:2px solid var(--line);padding-top:1.1rem}
+@media (max-width:900px){
+  .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{min-height:11rem}.card[aria-expanded=true]{min-height:calc(11rem - 4px)}
+}
+@media (min-width:721px) and (max-width:900px){
+  .pair .sign-page{padding:1.1rem}.pair .sign{font-size:1.45rem}.pair .btn{font-size:1rem}
+}
+@media (max-width:720px){
+  .pair,.acc .in-acc{grid-template-columns:minmax(0,1fr)}
+  .pair .sign-page{order:-1}
+  .lines{padding:.8rem .8rem .9rem .5rem}
+  .ln{grid-template-columns:2.8rem minmax(0,1fr)}
+  .js .cards{min-height:14.5rem}
+}
+@media (max-width:560px){
+  .sorted{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:350px){
+  .ln code,.pair .code code{font-size:.8rem!important}
+}
+@media (max-width:460px){
+  .deck{grid-template-columns:minmax(0,1fr)}
+  .card,.card[aria-expanded=true]{min-height:7.6rem}
+  .ln code,.pair .code code{font-size:.86rem}
+  .ln code.in,.pair .code code.in{padding-left:3ch;text-indent:-3ch}
+  .trail{gap:.3rem 1rem}.trail button{font-size:1.05rem;gap:.4rem}
+  .piles{gap:.7rem}.pile{padding-inline:.4rem;font-size:1.15rem}
+  .js .cards{min-height:18rem}
+  .row .btn{flex:1 1 auto;text-align:center}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top on-ink">
+  <div class="wrap top-in">
+    <div>
+      <p class="module"><a href="../index.html">Back to the course</a></p>
+      <h1>How a button calls a function</h1>
+    </div>
+    <div class="top-side">
+      <p>Lessons 9 and 10, step 3 of 6<br>About 8 minutes</p>
+      <button type="button" class="sw" role="switch" aria-checked="false" id="names"><span class="track" aria-hidden="true"></span><span>Show block names</span> <span class="state" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+<noscript><p class="fb bad" style="margin-top:1.5rem"><b>The activities need JavaScript.</b> You can still read every part of the lesson below.</p></noscript>
+
+<section class="block" aria-labelledby="h-start">
+  <p class="tag"><b>Block 1</b> Paragraph with heading</p>
+  <h2 id="h-start">A button does nothing by itself</h2>
+  <p>When you press a button on a web page, something has to tell the browser what to do. That something is a function. The function also needs to know which part of the page to change.</p>
+  <p>In this lesson you follow one press from start to finish. By the end you can name the three parts that make a button work, and find the reason a button does nothing.</p>
+</section>
+
+<section class="block" aria-labelledby="h-press">
+  <p class="tag"><b>Block 2</b> Paragraph with heading, then Code</p>
+  <h2 id="h-press">Press it first</h2>
+  <p>This page has one heading and one button. Before you press the button, guess what will change.</p>
+  <div class="act">
+    <div class="door">
+      <p class="sign" id="sign" aria-live="polite">Press the button</p>
+      <button type="button" class="btn" id="ask" onclick="check()">Is the library open?</button>
+    </div>
+    <div class="row after" id="seen" hidden>
+      <p>The words in the heading changed. Next, see the code that changed them.</p>
+      <button type="button" class="btn quiet" id="again">Start again</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-parts">
+  <p class="tag"><b>Block 3</b> Paragraph with heading, then Labeled graphic</p>
+  <h2 id="h-parts">The three parts</h2>
+  <p>This is the code for that page. Press a number to read what the part does.</p>
+  <div class="act" id="parts">
+    <div class="code lines" role="group" aria-label="The code, with three numbers to press">
+      <div class="ln"><span></span><code>&lt;h1 <span class="p3" data-p="3">id="sign"</span>&gt;Press the button&lt;/h1&gt;</code></div>
+      <div class="ln"><button type="button" class="mk p1" data-mk="1" aria-expanded="false" aria-controls="cards" aria-label="1, the button">1</button><code>&lt;button <span class="p1" data-p="1">onclick="check()"</span>&gt;Is the library open?&lt;/button&gt;</code></div>
+      <div class="ln"><span></span><code class="dim">&lt;script&gt;</code></div>
+      <div class="ln"><button type="button" class="mk p2" data-mk="2" aria-expanded="false" aria-controls="cards" aria-label="2, the function">2</button><code><span class="p2" data-p="2">function check() {</span></code></div>
+      <div class="ln"><button type="button" class="mk p3" data-mk="3" aria-expanded="false" aria-controls="cards" aria-label="3, the id">3</button><code class="in">  document<wbr>.<span class="p3" data-p="3">getElementById("sign")</span><wbr>.textContent = <span class="whole">"Yes, until 8 pm";</span></code></div>
+      <div class="ln"><span></span><code><span class="p2" data-p="2">}</span></code></div>
+      <div class="ln"><span></span><code class="dim">&lt;/script&gt;</code></div>
+    </div>
+    <div class="cards" id="cards">
+      <div aria-live="polite">
+        <p id="cardprompt" hidden>Press 1, 2 or 3 in the code. The part lights up and its job appears here.</p>
+        <ol>
+          <li data-card="1"><span class="part p1" aria-hidden="true">1</span><h3>Button: it calls the function</h3><p><code>onclick</code> says what to do when someone presses this button. Here <code>check()</code> means: call the function named check.</p></li>
+          <li data-card="2"><span class="part p2" aria-hidden="true">2</span><h3>Function: it holds the steps and runs them</h3><p>This function is named check. Its steps sit between the curly brackets. They wait there until something calls check.</p></li>
+          <li data-card="3"><span class="part p3" aria-hidden="true">3</span><h3>Id: it tells the code which part of the page to change</h3><p>The heading at the top has the id sign. This line looks for the same id, then changes the words in that heading. The two ids must match, letter for letter.</p></li>
+        </ol>
+      </div>
+      <p class="row" hidden id="cardnav"><button type="button" class="btn quiet" id="nextpart">Next part</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-steps">
+  <p class="tag"><b>Block 4</b> Paragraph with heading, then Process</p>
+  <h2 id="h-steps">One press, three steps</h2>
+  <p>Move through one press, a step at a time. Watch the code and the sign.</p>
+  <div class="act" id="process">
+    <ol class="trail" aria-label="Steps">
+      <li><button type="button" data-step="1"><span class="part p1" aria-hidden="true">1</span>Call</button></li>
+      <li><button type="button" data-step="2"><span class="part p2" aria-hidden="true">2</span>Run</button></li>
+      <li><button type="button" data-step="3"><span class="part p3" aria-hidden="true">3</span>Change</button></li>
+    </ol>
+    <div class="pair">
+      <div class="code" role="group" aria-label="The code">
+        <code>&lt;h1 <span class="p3" data-p="3">id="sign"</span>&gt;Press the button&lt;/h1&gt;</code>
+        <code>&lt;button <span class="p1" data-p="1">onclick="check()"</span>&gt;Is the library open?&lt;/button&gt;</code>
+        <code class="dim">&lt;script&gt;</code>
+        <code><span class="p2" data-p="2">function check() {</span></code>
+        <code class="in">  document<wbr>.<span class="p3" data-p="3">getElementById("sign")</span><wbr>.textContent = <span class="whole">"Yes, until 8 pm";</span></code>
+        <code><span class="p2" data-p="2">}</span></code>
+        <code class="dim">&lt;/script&gt;</code>
+      </div>
+      <div class="sign-page" role="img" id="pagepic" aria-label="The page. The sign says: Press the button.">
+        <p class="sign" id="picsign" aria-hidden="true">Press the button</p>
+        <span class="btn keycap" id="picbtn" aria-hidden="true">Is the library open?</span>
+      </div>
+    </div>
+    <div class="told" aria-live="polite">
+      <div data-told="1"><h3>Step 1: Call</h3><p>You press the button. Its <code>onclick</code> calls check.</p></div>
+      <div data-told="2"><h3>Step 2: Run</h3><p>The browser finds the function named check and runs the step inside it.</p></div>
+      <div data-told="3"><h3>Step 3: Change</h3><p>The step finds the heading with the id sign and changes its words.</p></div>
+    </div>
+    <p class="row" id="stepnav" hidden><button type="button" class="btn quiet" id="stepback">Back</button><button type="button" class="btn ink" id="stepnext">Next step</button></p>
+  </div>
+</section>
+
+<section class="block go" id="go" aria-label="Continue">
+  <p class="tag"><b>Block 5</b> Continue</p>
+  <button type="button" class="btn ink" id="continue">Continue to the next part</button>
+</section>
+
+<div class="later" id="later">
+<section class="block" aria-labelledby="h-quiz">
+  <p class="tag"><b>Block 6</b> Heading, then Multiple choice (Knowledge check)</p>
+  <h2 id="h-quiz" tabindex="-1">Check yourself</h2>
+  <form class="act" id="quiz">
+    <fieldset>
+      <legend>A page has a function named check, but its button has no onclick. Someone presses the button. What happens?</legend>
+      <label class="opt"><input type="radio" name="q" value="a"><span>The sign changes, because the function is on the same page.</span></label>
+      <label class="opt"><input type="radio" name="q" value="b"><span>Nothing changes. The function waits until something calls it.</span></label>
+      <label class="opt"><input type="radio" name="q" value="c"><span>The page shows a message that says what is wrong.</span></label>
+    </fieldset>
+    <p class="row" style="margin-top:1rem"><button type="submit" class="btn ink">Check my answer</button></p>
+    <div id="quizfb" role="status"></div>
+  </form>
+</section>
+
+<section class="block" aria-labelledby="h-words">
+  <p class="tag"><b>Block 7</b> Paragraph with heading, then Flashcard grid</p>
+  <h2 id="h-words">Four words to know</h2>
+  <p>Say what each word means, then press the card to check.</p>
+  <ul class="deck act" id="deck">
+    <li><button type="button" class="card"><span class="word">onclick</span><span class="mean">It sits on the button. It says what to do when someone presses it.</span></button></li>
+    <li><button type="button" class="card"><span class="word">function</span><span class="mean">A named set of steps. The steps run when something calls the name.</span></button></li>
+    <li><button type="button" class="card"><span class="word">id</span><span class="mean">The name of one part of the page. Use each id once on a page.</span></button></li>
+    <li><button type="button" class="card"><span class="word">text<wbr>Content</span><span class="mean">The words inside one part of the page. Set it, and the words change.</span></button></li>
+  </ul>
+  <p class="vh" role="status" id="deckfb"></p>
+</section>
+
+<section class="block" aria-labelledby="h-why">
+  <p class="tag"><b>Block 8</b> Paragraph with heading, then Accordion</p>
+  <h2 id="h-why">It does nothing. Why?</h2>
+  <p>When a button fails, the page often gives no message. Check these reasons in order.</p>
+  <div class="acc act">
+    <details>
+      <summary>The names do not match</summary>
+      <div class="in-acc">
+        <div class="code">&lt;button onclick="<u>check</u>()"&gt;
+function <u>checkHours</u>() {</div>
+        <div><p>The button calls check. The function is named checkHours. No function has the name check, so nothing runs.</p><p><b>To fix it:</b> use the same name in both places.</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>One name has a capital letter</summary>
+      <div class="in-acc">
+        <div class="code">&lt;button onclick="<u>C</u>heck()"&gt;
+function <u>c</u>heck() {</div>
+        <div><p>The browser reads Check and check as two different names.</p><p><b>To fix it:</b> start the name with a small letter in both places.</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>The id is missing or spelt differently</summary>
+      <div class="in-acc">
+        <div class="code">&lt;h1 id="<u>sing</u>"&gt;
+document<wbr>.getElementById("<u>sign</u>")</div>
+        <div><p>The function runs, but no part of the page has the id sign. It stops before it changes any words.</p><p><b>To fix it:</b> compare the two ids letter by letter.</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>A quote mark or bracket is missing</summary>
+      <div class="in-acc">
+        <div class="code">.textContent = <u>"</u>Yes, until 8 pm;</div>
+        <div><p>The closing quote mark is missing, so the browser cannot read the script. No function in it can run.</p><p><b>To fix it:</b> quote marks and brackets come in pairs. Check that each one has a partner.</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>None of these</summary>
+      <div class="in-acc one">
+        <div><p>On a computer, press F12 and choose Console. The browser lists the mistakes it found, with the line number. Start with the first one.</p></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-sort">
+  <p class="tag"><b>Block 9</b> Paragraph with heading, then Sorting activity</p>
+  <h2 id="h-sort">Works or does nothing?</h2>
+  <p>Each card shows part of one page. The rest of the page is correct. Does the button work? Press the pile the card belongs to. With a mouse, you can also drag the card.</p>
+  <div class="act" id="sort">
+    <div class="now can-drag" id="now"></div>
+    <div class="piles" role="group" aria-label="Piles">
+      <button type="button" class="btn quiet pile" data-pile="works">Works</button>
+      <button type="button" class="btn quiet pile" data-pile="nothing">Does nothing</button>
+    </div>
+    <div id="sortfb" role="status"></div>
+    <div class="sorted" id="sorted" hidden>
+      <div data-list="works"><h3>Works</h3><ul></ul></div>
+      <div data-list="nothing"><h3>Does nothing</h3><ul></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block keep" aria-labelledby="h-keep">
+  <p class="tag"><b>Block 10</b> Statement</p>
+  <h2 class="vh" id="h-keep">The line to remember</h2>
+  <ol>
+    <li><span class="part p1" aria-hidden="true">1</span>The button calls.</li>
+    <li><span class="part p2" aria-hidden="true">2</span>The function runs.</li>
+    <li><span class="part p3" aria-hidden="true">3</span>The sign changes.</li>
+  </ol>
+  <p>When a button does nothing, ask which of the three did not happen.</p>
+</section>
+
+<section class="block" aria-label="Next step">
+  <p class="tag"><b>Block 11</b> Button</p>
+  <a class="btn ink" href="../h5p/practise/index.html">Go to step 4: Practise</a>
+</section>
+</div>
+</main>
+
+<footer class="wrap foot"><p>A working preview, built in HTML, of a lesson planned for Articulate Rise 360. Turn on Show block names to match it to the storyboard.</p></footer>
+
+<script>
+/* This is the function the lesson explains. The button above calls it with onclick="check()". */
+function check() {
+  document.getElementById("sign").textContent = "Yes, until 8 pm";
+}
+</script>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var html=document.documentElement;
+
+/* Block names, for reviewers. It also opens the second half, so the whole lesson can be checked against the storyboard. */
+var names=$('#names');
+var passed=false;
+function showNames(on){names.setAttribute('aria-checked',String(on));html.classList.toggle('names',on);if(on)$('#later').classList.add('open');else if(!passed)$('#later').classList.remove('open');$('#go').hidden=passed&&!on}
+names.addEventListener('click',function(){showNames(names.getAttribute('aria-checked')!=='true')});
+if(/names/.test(location.hash+location.search))showNames(true);
+
+/* 2 Sign */
+var ask=$('#ask'),seen=$('#seen');
+ask.addEventListener('click',function(){seen.hidden=false});
+$('#again').addEventListener('click',function(){$('#sign').textContent='Press the button';seen.hidden=true;ask.focus()});
+
+/* 3 Labelled graphic */
+var marks=$$('.mk'),part=0,nextPart=$('#nextpart');
+function light(root,n){$$('[data-p]',root).forEach(function(s){s.classList.toggle('on',+s.dataset.p===n)})}
+function open(n){
+  part=n;
+  marks.forEach(function(m){m.setAttribute('aria-expanded',String(+m.dataset.mk===n))});
+  $$('[data-card]').forEach(function(c){c.hidden=+c.dataset.card!==n});
+  $('#cardprompt').hidden=n>0;$('#cardnav').hidden=false;
+  nextPart.textContent=['Start with part 1','Next part','Next part','Back to part 1'][n];
+  light($('#parts'),n);
+}
+marks.forEach(function(m){m.addEventListener('click',function(){var n=+m.dataset.mk;open(part===n?0:n)})});
+nextPart.addEventListener('click',function(){open(part===3?1:part+1)});
+open(0);
+
+/* 4 Process */
+var step=1,says=['','The page. The button is pressed. The sign says: Press the button.','The page. The sign says: Press the button.','The page. The sign now says: Yes, until 8 pm.'];
+function go(n){
+  step=n;
+  $$('[data-step]').forEach(function(b){if(+b.dataset.step===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  $$('[data-told]').forEach(function(t){t.hidden=+t.dataset.told!==n});
+  light($('.pair'),n);
+  $('#picsign').textContent=n===3?'Yes, until 8 pm':'Press the button';
+  $('#picsign').classList.toggle('new',n===3);
+  $('#picbtn').classList.toggle('down',n===1);
+  $('#pagepic').setAttribute('aria-label',says[n]);
+  $('#stepback').disabled=n===1;
+  $('#stepnext').textContent=n===3?'See it again':'Next step';
+}
+$$('[data-step]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.step)})});
+$('#stepnext').addEventListener('click',function(){go(step===3?1:step+1)});
+$('#stepback').addEventListener('click',function(){if(step>1)go(step-1);if(step===1)$('#stepnext').focus()});
+$('#stepnav').hidden=false;go(1);
+
+/* 5 Continue */
+$('#continue').addEventListener('click',function(){
+  passed=true;$('#later').classList.add('open');$('#go').hidden=!html.classList.contains('names');
+  var h=$('#h-quiz');h.scrollIntoView({block:'start'});h.focus({preventScroll:true});
+});
+
+/* 6 Multiple choice: each answer has its own feedback */
+var why={
+  a:['bad','The sign does not change.','Being on the same page is not enough. A function runs when something calls its name. Which part makes the call?'],
+  b:['good','That is right.','The function is ready, but nothing calls it. Add onclick="check()" to the button and the function runs.'],
+  c:['bad','No message appears.','Nothing is spelt wrongly, so the browser has nothing to report. That makes this mistake hard to spot. Which part should make the call?']
+};
+function feedback(box,f){
+  box.textContent='';if(!f)return;
+  var d=document.createElement('div'),b=document.createElement('b');
+  d.className='fb '+f[0];b.textContent=f[1];d.appendChild(b);d.appendChild(document.createTextNode(f[2]));box.appendChild(d);
+}
+$('#quiz').addEventListener('submit',function(e){
+  e.preventDefault();var c=$('input[name=q]:checked',this);
+  feedback($('#quizfb'),c?why[c.value]:['bad','No answer chosen yet.','Choose one of the three answers, then check again.']);
+});
+$('#quiz').addEventListener('change',function(){feedback($('#quizfb'),null)});
+
+/* 7 Flashcards */
+$$('#deck .card').forEach(function(c){
+  var word=$('.word',c),mean=$('.mean',c),askit=document.createElement('span'),name=word.textContent;
+  askit.className='ask';askit.textContent='Press to see the meaning';c.appendChild(askit);
+  function side(back){c.setAttribute('aria-expanded',String(back));mean.hidden=!back;askit.hidden=back}
+  side(false);
+  c.addEventListener('click',function(){
+    var back=c.getAttribute('aria-expanded')!=='true';side(back);
+    c.classList.remove('turn');void c.offsetWidth;c.classList.add('turn');
+    $('#deckfb').textContent=back?name+'. '+mean.textContent:'';
+  });
+});
+
+/* 9 Sorting: one card at a time. Press a pile, use the arrow keys between piles, or drag with a mouse. */
+var CARDS=[
+  {t:['onclick="check()"',' and ','function check()'],to:'works',yes:'Both names are check, so the button finds the function.',no:'Compare check and check. Every letter is the same.'},
+  {t:['id="sign"',' and ','getElementById("sing")'],to:'nothing',yes:'sign and sing are two different ids, so the function finds nothing to change.',no:'Compare the ids sign and sing. Look at the last two letters.'},
+  {t:['onclick="showHours()"',' and ','function showHours()'],to:'works',yes:'Both names are showHours, with the same capital H.',no:'Compare the two names. The capital H is in both.'},
+  {t:['onclick="Check()"',' and ','function check()'],to:'nothing',yes:'One name has a capital C. The browser reads two different names.',no:'Compare Check and check. Look at the first letter.'},
+  {t:['function check()',' is written, but no button calls it'],to:'nothing',yes:'The function waits. Nothing calls its name.',no:'A function runs only when something calls it. Does anything call this one?'},
+  {t:['id="sign"',' and ','getElementById("sign")'],to:'works',yes:'The two ids match, so the function finds the heading.',no:'Compare the two ids. Every letter is the same.'}
+];
+var now=$('#now'),piles=$$('.pile'),at=0,first=0,missed=false;
+function write(el,t){t.forEach(function(s,i){if(i%2){el.appendChild(document.createTextNode(s))}else{var c=document.createElement('code');c.textContent=s;el.appendChild(c)}})}
+function deal(){
+  now.textContent='';missed=false;
+  var n=document.createElement('span'),w=document.createElement('span');
+  n.className='count';w.className='what';
+  if(at<CARDS.length){
+    n.textContent='Card '+(at+1)+' of '+CARDS.length;write(w,CARDS[at].t);now.appendChild(n);now.appendChild(w);now.classList.add('can-drag');
+  }else{
+    w.textContent='All '+CARDS.length+' cards sorted, '+first+' on the first try.';
+    var again=document.createElement('button'),r=document.createElement('span');
+    again.type='button';again.className='btn quiet';again.textContent='Sort again';again.id='sortagain';
+    again.addEventListener('click',restart);
+    r.className='row';r.style.marginTop='.5rem';r.appendChild(again);
+    now.appendChild(w);now.appendChild(r);now.classList.remove('can-drag');
+    piles.forEach(function(p){p.disabled=true});
+    again.focus({preventScroll:true});
+  }
+}
+function restart(){
+  at=0;first=0;$$('#sorted ul').forEach(function(u){u.textContent=''});$('#sorted').hidden=true;piles.forEach(function(p){p.disabled=false});
+  feedback($('#sortfb'),null);deal();piles[0].focus({preventScroll:true});
+}
+function put(p){
+  if(at>=CARDS.length)return;
+  var c=CARDS[at],box=$('#sortfb');
+  if(p.dataset.pile!==c.to){
+    missed=true;now.classList.remove('back');void now.offsetWidth;now.classList.add('back');
+    feedback(box,['bad','The card came back.',c.no]);return;
+  }
+  var li=document.createElement('li'),s=document.createElement('span');
+  write(li,c.t);s.textContent=c.yes;li.appendChild(s);$('[data-list='+c.to+'] ul').appendChild(li);$('#sorted').hidden=false;
+  if(!missed)first++;
+  at++;
+  feedback(box,['good',c.to==='works'?'Yes, this one works.':'Yes, this one does nothing.',c.yes]);
+  if(at<CARDS.length){var v=document.createElement('span');v.className='vh';v.textContent=' Next card: '+CARDS[at].t.join('');box.firstChild.appendChild(v)}
+  deal();
+}
+piles.forEach(function(p,i){
+  p.addEventListener('click',function(){put(p)});
+  p.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();piles[1-i].focus()}
+  });
+});
+var hold=null;
+function under(x,y){return piles.filter(function(p){var r=p.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})[0]}
+now.addEventListener('pointerdown',function(e){
+  if(e.pointerType==='touch'||e.button!==0||at>=CARDS.length)return;
+  hold={x:e.clientX,y:e.clientY};now.setPointerCapture(e.pointerId);now.classList.add('held');now.classList.remove('back');
+});
+now.addEventListener('pointermove',function(e){
+  if(!hold)return;now.style.transform='translate('+(e.clientX-hold.x)+'px,'+(e.clientY-hold.y)+'px)';
+  var u=under(e.clientX,e.clientY);piles.forEach(function(p){p.classList.toggle('over',p===u)});
+});
+function drop(e){
+  if(!hold)return;hold=null;now.style.transform='';now.classList.remove('held');piles.forEach(function(p){p.classList.remove('over')});
+  if(e.type==='pointerup'){var u=under(e.clientX,e.clientY);if(u)put(u)}
+}
+now.addEventListener('pointerup',drop);now.addEventListener('pointercancel',drop);
+deal();
+})();
+</script>
+</body>
+</html>

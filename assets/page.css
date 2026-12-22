@@ -1,0 +1,167 @@
+/* Pages around the labs: the course home, the tests, the video. Same header, same key, same panels as the lab. */
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.top{background:var(--ink);color:#fff}
+.top-in{display:flex;flex-wrap:wrap;gap:.4rem 2rem;align-items:flex-end;justify-content:space-between;padding-block:1.15rem 1.05rem}
+.top h1{font-size:1.7rem}
+.module{color:var(--code-dim);font-size:1rem}
+.module a,.top-side a{color:inherit}
+.top-side{color:var(--code-dim);font-size:1rem;text-align:right}
+main{padding-block:2.1rem 2.5rem;min-height:60vh}
+main:focus,[tabindex="-1"]:focus{outline:none}
+main>section+section,main>*+section{margin-top:3.2rem}
+h2+p,h2+.lead{margin-top:.6rem}
+h3{margin-top:1.7rem}
+p+p,p+ul,p+ol,ul+p,ol+p{margin-top:.8rem}
+.lead{font-size:1.22rem;line-height:1.5;max-width:62ch}
+.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem;max-width:none;align-items:center}
+.btn.ink{background:var(--ink);color:#fff;border-width:2px;padding:.62em 1.1em}
+.btn.ink:hover{background:#1D3A61}
+.btn.ink:active{margin-top:0;background:#000}
+.plain{list-style:none;padding:0}
+ul:not(.plain),ol:not(.plain){padding-left:1.35rem;display:grid;gap:.35rem}
+.lab{font-weight:700;display:block;margin-bottom:.45rem}
+input[type=text],textarea,select{font:400 1.05rem/1.45 var(--sans);color:var(--ink);background:var(--paper);border:2px solid var(--edge);border-radius:4px;padding:.5rem .65rem;max-width:100%}
+textarea{width:100%;max-width:46rem;display:block}
+
+/* The opening: the lesson's one idea, working. */
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2rem 3rem;align-items:start;padding-block:.4rem 0}
+.open>*{min-width:0}
+.open h2{font-size:clamp(1.7rem,1.2rem + 2vw,2.5rem)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.pair>*{min-width:0;border-radius:0}
+.pair .code{font-size:.92rem;line-height:1.85}
+.pair .sign-page{padding:1.5rem 1.4rem 1.6rem}
+.code [data-p]{border-radius:3px;transition:background-color .18s,color .18s,box-shadow .18s}
+.code .p1.on{background:var(--code-1);color:var(--code-bg);box-shadow:0 0 0 3px var(--code-1)}
+.code .p2.on{background:var(--code-2);color:var(--code-bg);box-shadow:0 0 0 3px var(--code-2)}
+.code .p3.on{background:var(--code-3);color:var(--code-bg);box-shadow:0 0 0 3px var(--code-3)}
+.parts{list-style:none;padding:0;margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;max-width:none;font-weight:600}
+.parts li{display:flex;align-items:center;gap:.5rem;padding:.15rem .8rem .15rem .15rem;border-radius:2em;transition:background-color .18s}
+.parts li.on{background:var(--mist);box-shadow:0 0 0 2px var(--ink)}
+
+/* Rows, not cards: a list you can read down. */
+.rows{list-style:none;padding:0;margin-top:1.1rem;max-width:none;border-top:2px solid var(--ink)}
+.rows>li{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(0,1fr) minmax(0,17rem);gap:.4rem 2rem;padding:1.05rem 0 1.15rem;border-bottom:2px solid var(--line);align-items:start}
+.rows>li>*{min-width:0}
+.rows h3{margin:0;font-size:1.25rem}
+.rows p{max-width:60ch}
+.rows .state{color:var(--muted);font-size:1rem;margin-top:.45rem}
+.links{list-style:none;padding:0;display:grid;gap:.4rem}
+.links a{font-weight:650}
+.mod{margin-top:2.2rem}
+.mod h3{margin:0}
+.mod>p{color:var(--muted)}
+.lessons{list-style:none;padding:0;margin-top:.7rem;max-width:none;border-top:2px solid var(--ink)}
+.lessons>li{display:grid;grid-template-columns:3.2rem minmax(0,1.5fr) minmax(0,1fr) auto;gap:.3rem 1.4rem;padding:.8rem 0 .85rem;border-bottom:2px solid var(--line);align-items:baseline}
+.lessons>li>*{min-width:0}
+.lessons .n{font:750 1.5rem/1 var(--sans)}
+.lessons .t{font-weight:700;font-size:1.13rem}
+.lessons .t a{color:var(--ink)}
+.lessons .from,.lessons .item{color:var(--muted);font-size:1rem}
+.lessons .go{font-weight:650;white-space:nowrap}
+.lessons li.built{background:var(--mist);padding-inline:.9rem;margin-inline:-.9rem}
+.path{list-style:none;padding:0;margin-top:1.2rem;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 1.6rem;counter-reset:step}
+.path li{counter-increment:step;min-width:0}
+.path img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:4px;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:var(--mist)}
+.path a{display:block;color:var(--ink);text-decoration:none}
+.path a:hover img{border-color:var(--ink)}
+.path b{display:block;margin-top:.55rem;font-size:1.13rem;text-decoration:underline;text-underline-offset:.18em}
+.path b::before{content:counter(step) ". "}
+.path span{display:block;color:var(--muted);font-size:1rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 3rem;margin-top:1rem}
+.two>*{min-width:0}
+.two h3{margin-top:0}
+.why{margin-top:1.2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 3rem;max-width:none}
+.why>div{min-width:0;border-top:2px solid var(--ink);padding-top:.7rem}
+.why h3{margin:0 0 .3rem}
+
+.scroll{overflow-x:auto;margin-top:1rem;max-width:none}
+table{border-collapse:collapse;font-size:1rem;width:100%;min-width:40rem}
+caption{text-align:left;font-weight:700;padding-bottom:.5rem;font-size:1.05rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem 1.3rem .6rem 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink);font-weight:700}
+tbody th{font-weight:700}
+td .pts{display:block;font-weight:700}
+
+/* Tests */
+.quiz{display:grid;gap:2.1rem;margin-top:1.6rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:.6rem;max-width:64ch;font-size:1.12rem}
+.gap{font-family:var(--mono);white-space:nowrap}
+.q .code{white-space:pre-wrap;overflow-wrap:anywhere}
+.code.small{padding:.75rem 1rem;margin-bottom:.7rem;font-size:.95rem;width:fit-content;max-width:100%}
+.opt{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .7rem;max-width:46rem;border-radius:4px;cursor:pointer}
+.opt:hover{background:var(--mist)}
+.opt input{width:1.25rem;height:1.25rem;margin:.2rem 0 0;accent-color:var(--ink);flex:none}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.opt.is-right{background:var(--good-bg)}
+.opt.is-not{background:var(--bad-bg)}
+.gaps{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem}
+.gaps input{width:11rem}
+.match{display:grid;gap:.6rem;max-width:46rem}
+.match>div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:.4rem 1rem;align-items:center}
+.match label{font-weight:650}
+.match select{width:100%}
+.fbk .fb{margin-top:.6rem;max-width:46rem}
+.fb.note{border-color:var(--blue);background:var(--mist)}
+.fb b{display:inline}
+.key{margin-top:.6rem;padding:.6rem .9rem;border:2px dashed var(--edge);max-width:46rem}
+.result{margin-top:.4rem;padding:1.1rem 1.2rem 1.25rem;background:var(--mist);border-left:6px solid var(--ink)}
+.result h3{margin:0}
+.result p{margin-top:.5rem}
+.band{margin-top:1rem;padding-top:.9rem;border-top:2px solid var(--line)}
+.box{margin-top:1.1rem;padding:1.1rem 1.25rem 1.25rem;background:var(--mist);max-width:none}
+.box h3{margin-top:0}
+
+video{display:block;width:100%;max-width:960px;height:auto;aspect-ratio:16/9;background:var(--ink);border-radius:4px}
+.scenes{list-style:none;padding:0;margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.5rem;max-width:960px}
+.scenes button{font:600 1rem/1.2 var(--sans);color:var(--ink);background:var(--paper);border:2px solid var(--edge);border-radius:4px;padding:.5rem .7rem;min-height:44px;cursor:pointer}
+.scenes button:hover{background:var(--mist)}
+.scenes button[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.script{margin-top:1rem;display:grid;gap:1.1rem;max-width:70ch}
+.script h3{margin:0;font-size:1.08rem}
+.script p{margin-top:.2rem}
+.script dt{font-weight:700;float:left;margin-right:.4rem}
+.script dd{margin:0 0 .25rem}
+
+details.team{margin-top:3rem;border-top:2px solid var(--line);padding-top:.9rem}
+details.team summary{cursor:pointer;font-weight:650;padding:.4rem 0;min-height:32px}
+details.team>*+*{margin-top:.8rem}
+.foot{border-top:2px solid var(--line);padding-block:1.2rem 2.4rem;color:var(--muted);font-size:1rem}
+.foot p+p{margin-top:.4rem}
+.next{margin-top:2.4rem;padding-top:1.3rem;border-top:2px solid var(--line)}
+
+@media (max-width:900px){
+  .open{grid-template-columns:minmax(0,1fr)}
+  .rows>li{grid-template-columns:minmax(0,1fr)}
+  .lessons>li{grid-template-columns:2.6rem minmax(0,1fr)}
+  .lessons>li>*:nth-child(n+3){grid-column:2}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.why{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .top-side{text-align:left}
+  .path{grid-template-columns:minmax(0,1fr)}
+  .row .btn{flex:1 1 auto;text-align:center}
+  .match>div{grid-template-columns:minmax(0,1fr)}
+  .pair .code{font-size:.82rem}
+}
+.sub{display:block;font-weight:400;color:var(--muted);font-size:.97rem}
+.demo-note{margin-top:.9rem;color:var(--muted);font-size:1rem}
+.said{font-size:1.3rem;font-weight:700;margin-top:1rem}
+.steps6{list-style:none;padding:0;margin-top:1.3rem;max-width:none;border-top:2px solid var(--ink)}
+.steps6>li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) minmax(0,15rem);gap:.6rem 2rem;padding:1.2rem 0 1.3rem;border-bottom:2px solid var(--line);align-items:start}
+.steps6>li>*{min-width:0}
+.steps6 img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:2px solid var(--line);border-radius:4px;background:var(--mist)}
+.steps6 h3{margin:0;font-size:1.3rem}
+.steps6 .tool{font-weight:700;color:var(--muted);margin-top:.1rem}
+.steps6 .what{margin-top:.5rem;max-width:58ch}
+.steps6 .state{color:var(--muted);font-size:1rem;margin-top:.5rem;max-width:58ch}
+.files{margin-top:1.1rem;columns:2 22rem;column-gap:3rem;max-width:none}
+.files li{break-inside:avoid}
+@media (max-width:900px){.steps6>li{grid-template-columns:minmax(0,11rem) minmax(0,1fr)} .steps6>li>.links{grid-column:2}}
+@media (max-width:560px){.steps6>li{grid-template-columns:minmax(0,1fr)} .steps6>li>.links{grid-column:1} .steps6 img{max-width:20rem}}
+[hidden]{display:none!important}
+.script{grid-template-columns:minmax(0,1fr)} .script>div{min-width:0}
+.script dd,.script p,.steps6 p,.lessons span,td,th{overflow-wrap:anywhere}

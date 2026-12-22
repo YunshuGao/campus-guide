@@ -1,0 +1,37 @@
+/* One look for every sample: navy ink, a yellow button you want to press, and three part colours that never change. */
+@font-face{font-family:"Hyperlegible";src:url("fonts/hyperlegible.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Hyperlegible Mono";src:url("fonts/hyperlegible-mono.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  color-scheme:light;
+  --ink:#10243E; --muted:#44566B; --paper:#FFFFFF; --mist:#EAF1F7; --line:#C3D0DD; --edge:#5B6F86;
+  --signal:#FFC72C; --signal-deep:#C98F00;
+  --blue:#1B57B0; --plum:#96206B;
+  --code-bg:#10243E; --code-fg:#F4F8FC; --code-1:#FFD45C; --code-2:#9CCBFF; --code-3:#FFB3DF; --code-dim:#A9BBD0;
+  --good:#0A6640; --good-bg:#E2F4EA; --bad:#A01919; --bad-bg:#FBEAE8;
+  --sans:"Hyperlegible","Segoe UI",Verdana,sans-serif; --mono:"Hyperlegible Mono",Consolas,"Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 var(--sans)}
+h1,h2,h3{line-height:1.18;margin:0;font-weight:720;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,1.35rem + 2.4vw,2.85rem)} h2{font-size:clamp(1.45rem,1.2rem + 1vw,1.85rem)} h3{font-size:1.2rem;letter-spacing:0}
+p,ul,ol{margin:0;max-width:66ch} a{color:var(--blue);text-underline-offset:.18em}
+code,pre,textarea,.mono{font-family:var(--mono);font-size:.95em}
+img,video,svg{max-width:100%}
+/* The button is the subject of the lesson, so it looks and moves like a real key. */
+.btn{font:650 1.0625rem/1.2 var(--sans);color:var(--ink);background:var(--signal);border:2px solid var(--ink);border-bottom-width:6px;border-radius:10px;padding:.68em 1.15em .56em;min-height:46px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#FFD355} .btn:active{border-bottom-width:2px;margin-top:4px}
+.btn.quiet{background:var(--paper);border-width:2px;border-bottom-width:2px;padding:.62em 1em} .btn.quiet:hover{background:var(--mist)} .btn.quiet:active{margin-top:0;background:var(--line)}
+.btn[disabled]{background:var(--mist);color:var(--muted);border-color:var(--edge);cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px} .on-ink :focus-visible{outline-color:var(--code-1)}
+/* The three parts: always the same number, colour and word. */
+.part{display:inline-grid;place-items:center;width:1.65em;height:1.65em;border-radius:50%;font:750 .95em/1 var(--sans);border:2px solid var(--ink);vertical-align:-.3em}
+.part.p1{background:var(--signal);color:var(--ink)} .part.p2{background:var(--blue);color:#fff;border-color:var(--blue)} .part.p3{background:var(--plum);color:#fff;border-color:var(--plum)}
+.code{background:var(--code-bg);color:var(--code-fg);padding:1.05em 1.15em;border-radius:4px;overflow:auto;margin:0;line-height:1.7;tab-size:2;white-space:pre}
+.code .p1{color:var(--code-1)} .code .p2{color:var(--code-2)} .code .p3{color:var(--code-3)} .code .dim{color:var(--code-dim)}
+/* The page the learner is making: a library door sign. */
+.sign-page{background:var(--mist);padding:1.4rem;border-radius:4px;text-align:left} .sign-page h1,.sign-page .sign{font-size:1.75rem;font-weight:720;margin:0 0 .75rem}
+.fb{border-left:6px solid;padding:.8rem 1rem;max-width:70ch} .fb.good{border-color:var(--good);background:var(--good-bg)} .fb.bad{border-color:var(--bad);background:var(--bad-bg)} .fb b{display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-9999px} .skip:focus{left:12px;top:12px;z-index:9;background:var(--paper);padding:.6rem 1rem;border:2px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

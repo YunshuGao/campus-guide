@@ -1,0 +1,6 @@
+What the three H5P pages in this folder are built with
+
+Player: h5p-standalone 3.8.2, MIT licence, https://github.com/tunapanda/h5p-standalone
+It includes the H5P core scripts by the H5P Group, GPL version 3, https://github.com/h5p/h5p-php-library
+Content types: released versions from the official H5P content hub, https://h5p.org. Most use the MIT licence. Each folder in libraries has a library.json that names its author and licence.
+Fonts: SIL Open Font Licence. The text is in assets/fonts.

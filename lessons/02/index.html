@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the task</a>
+<header class="top on-ink">
+  <div class="wrap top-in">
+    <div>
+      <p class="module" id="module"></p>
+      <h1>Code lab</h1>
+    </div>
+    <p class="mark"><b id="mark">0</b> of 100 marks</p>
+  </div>
+</header>
+<nav class="steps" aria-label="Steps in this lab"><div class="wrap"><ol id="steps"></ol></div></nav>
+<main id="main" class="wrap" tabindex="-1">
+  <noscript><p class="fb bad"><b>This lab needs JavaScript.</b> Turn it on in your browser, or ask for the printed version of the tasks.</p></noscript>
+</main>
+<footer class="wrap foot">
+  <p id="saved" role="status"></p>
+  <details id="review" hidden>
+    <summary>For reviewers: design notes, and what a course receives</summary>
+    <div id="why"></div>
+    <p>Inside Blackboard, this information goes to the gradebook and the SCORM report. In this preview nothing is sent.</p>
+    <div id="sent"></div>
+    <p><button type="button" class="btn quiet" id="clear">Clear my work in this browser</button></p>
+  </details>
+</footer>
+<script src="scorm.js"></script>
+<script src="lesson.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
