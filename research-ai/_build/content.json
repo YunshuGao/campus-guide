@@ -1,0 +1,446 @@
+{
+  "id": "research-ai-module",
+  "title": "Using generative AI in your research degree",
+  "author_line": "A learning design sample by Yunshu Gao",
+  "title_tail": "Learning design sample by Yunshu Gao",
+  "description": "A short self-paced sample module for commencing research candidates on using generative AI in a research degree. A learning design sample by Yunshu Gao.",
+  "side": ["For commencing research candidates", "About 15 minutes"],
+  "reviewed": "December 2026",
+  "next_review": "December 2027",
+  "sources_read": "23 December 2026",
+
+  "start": {
+    "title": "Before you start",
+    "lead": "This module is for your first weeks as a research candidate, in any discipline. It applies to whichever AI tool you use.",
+    "how": "There are four parts. Each has a short reading and one activity, and a check of eight questions comes last. Your answers are saved as you go, so you can stop and come back."
+  },
+
+  "outcomes": [
+    {"id": "o1", "text": "check an AI answer, and any reference in it, before you rely on it"},
+    {"id": "o2", "text": "decide what you can put into an AI tool and what stays out"},
+    {"id": "o3", "text": "say how you used AI, in a thesis or a paper"},
+    {"id": "o4", "text": "agree with your advisors how you will use AI, and write it down"}
+  ],
+
+  "rule": {
+    "title": "Your university's rule comes first",
+    "text": [
+      "Rules on AI differ between universities and between disciplines, and funders and publishers set their own. TEQSA, the agency that regulates higher education in Australia, tells students: {q:teqsa-students|Use of AI in a way that is not consistent with your institution's rules can result in a finding of academic misconduct.}",
+      "Find your university's rule on AI in research now, and note where it is. Your note goes into your plan at the end."
+    ],
+    "label": "Where my university's rule is: a link, or the name of the policy",
+    "sources": ["teqsa-students", "teqsa-about", "teqsa-tips"]
+  },
+
+  "parts": [
+    {
+      "id": "part1", "outcome": "o1", "title": "Check what it tells you",
+      "body": [
+        {"p": "NHMRC, the National Health and Medical Research Council, warns its grant applicants and peer reviewers: {q:nhmrc|Be aware that GenAI can produce convincing but inaccurate content.} The same policy says: {q:nhmrc|All outputs must be reviewed by a human.}"},
+        {"p": "In your own research, that human is you. TEQSA's advice to researchers is: {q:teqsa-tips|Understand that you, as the researcher, remain accountable for what you publish.}"},
+        {"p": "References are part of that content. A reference can look complete and still be inaccurate, so check two things before you cite: that the work exists, and that it says what the tool says it says. The Australian Code for the Responsible Conduct of Research asks every researcher to {q:code|cite and acknowledge other relevant work appropriately and accurately}."}
+      ],
+      "sources": ["nhmrc", "teqsa-tips", "code", "doi"],
+      "activity": {
+        "id": "a1", "kind": "choice", "title": "Activity 1: before you cite it",
+        "scenario": "You asked an AI tool for studies on night shifts and memory. It gave you this reference.",
+        "reference": "Lastname, A., and Othername, B. (2021). Night shift length and next-day word recall in hospital laundry staff. Journal of Example Studies, 14(2), 101-118. doi:10.0000/example.2021.014",
+        "reference_label": "Invented for this exercise.",
+        "reference_note": "The authors, the title, the journal and the DOI are made up.",
+        "question": "What do you do first?",
+        "options": [
+          {"text": "Cite it. It has authors, a journal, page numbers and a DOI.", "right": false,
+           "feedback": "Authors, a journal and a DOI are the layout of a reference. None of them shows that the paper exists. Check before you cite."},
+          {"text": "Ask the tool whether the reference is real.", "right": false,
+           "feedback": "The answer would be another output of the same tool, so it needs the same check. Look in a place the tool did not write: your library search, the journal's own site, or doi.org."},
+          {"text": "Look for the paper yourself: paste the DOI into doi.org and search for the title in your library.", "right": true,
+           "feedback": "For this reference, doi.org answers that the DOI cannot be found. Search for the title next, and if no database has it, do not cite it. When you do find a paper, read it and check that it says what the tool said. Then cite the paper you read."},
+          {"text": "Delete the reference and keep the sentence it supported.", "right": false,
+           "feedback": "The sentence now has no support. Find a real source for the claim, or take the claim out."}
+        ]
+      }
+    },
+    {
+      "id": "part2", "outcome": "o2", "title": "Decide what goes in",
+      "body": [
+        {"p": "NHMRC's policy says that information you give a generative AI tool {q:nhmrc|may become public and be accessed by unspecified third parties}. Its principle for applicants and reviewers is: {q:nhmrc|Assume anything entered into a GenAI tool could be made public.}"},
+        {"p": "Three kinds of material need care:"},
+        {"ul": [
+          "Personal information about the people in your study. The Office of the Australian Information Commissioner, the OAIC, recommends that organisations {q:oaic|do not enter personal information, and particularly sensitive information, into publicly available generative AI tools}.",
+          "Work that belongs to someone else, such as a colleague's draft or a partner's data. TEQSA asks researchers to understand {q:teqsa-tips|the intellectual property implications, to you and others, of uploading content to a third-party platform}.",
+          "Your own unpublished data. The Code asks you to keep {q:code|clear, accurate, secure and complete} records of your research. TEQSA's advice is to understand how {q:teqsa-tips|your institution's research integrity and data security frameworks apply to the use of AI tools}."
+        ]},
+        {"p": "When a tool is allowed, NHMRC's principle is still a sound habit: {q:nhmrc|Only use the minimum information necessary when interacting with GenAI tools.}"}
+      ],
+      "sources": ["nhmrc", "oaic", "teqsa-tips", "code"],
+      "activity": {
+        "id": "a2", "kind": "sort", "title": "Activity 2: sort six things",
+        "scenario": "You are about to paste each of these into a public AI tool. Choose a group for each one, then press Check my answers.",
+        "groups": [
+          {"id": "fine", "label": "Usually fine"},
+          {"id": "ask", "label": "Check first"},
+          {"id": "out", "label": "Keep out"}
+        ],
+        "items": [
+          {"text": "Two paragraphs of your own literature review draft, to get suggestions on structure.", "group": "fine",
+           "why": "It is your own writing, with nothing personal or confidential in it. Your university's rule still applies, and so does saying how you used the tool, which Part 3 covers."},
+          {"text": "Interview transcripts with participants' names and health details.", "group": "out",
+           "why": "Names and health details are personal information about your participants. The OAIC recommends that organisations do not enter personal information into publicly available generative AI tools. TEQSA's tips say that some types of information, such as sensitive patient data, should never be uploaded to commercial external platforms. The conditions of your ethics approval apply as well."},
+          {"text": "A labmate's unpublished draft chapter, sent to you for comments.", "group": "ask",
+           "why": "It is their work, so the decision is theirs. Ask before you put any of it into a tool."},
+          {"text": "Your own analysis code, with no data in it, to find a bug.", "group": "fine",
+           "why": "Code with no data in it holds no personal information. Take out any passwords or access keys first. If the code belongs to a shared project, ask the others first."},
+          {"text": "Your own draft of a grant application, to tighten the wording.", "group": "ask",
+           "why": "The funder's rule decides. NHMRC, for one, lists the preparation of grant applications as an appropriate use, and it holds applicants accountable for errors that come from it. Read the rule of the funder you are applying to."},
+          {"text": "Raw survey data from an industry partner, under a confidentiality agreement.", "group": "out",
+           "why": "The agreement sets who may see the data. NHMRC's principle is to assume that anything entered into one of these tools could be made public, and that would break the agreement. For a tool your university manages, ask your advisors and the partner first."}
+        ]
+      }
+    },
+    {
+      "id": "part3", "outcome": "o3", "title": "Say how you used it",
+      "body": [
+        {"p": "TEQSA's advice to researchers is: {q:teqsa-tips|Be upfront about the use of AI tools in your research, in accordance with relevant policies and procedures.}"},
+        {"p": "For papers, the Committee on Publication Ethics, COPE, takes this position:"},
+        {"ul": [
+          "AI tools {q:cope|cannot be listed as an author of a paper}, because they {q:cope|cannot take responsibility for the submitted work}.",
+          "Authors must disclose {q:cope|how the AI tool was used and which tool was used}.",
+          "Authors are {q:cope|fully responsible for the content of their manuscript, even those parts produced by an AI tool}."
+        ]},
+        {"p": "A thesis follows your university's rule. Journals and funders set their own, and TEQSA's advice is to {q:teqsa-tips|make sure you understand the requirements of scholarly publishers and funding bodies}."},
+        {"p": "A statement helps a reader most when it says which tool you used, what for, where in the work, and who checked the result."}
+      ],
+      "sources": ["teqsa-tips", "cope"],
+      "activity": {
+        "id": "a3", "kind": "choice", "title": "Activity 3: choose the statement",
+        "scenario": "You used an AI tool to suggest an order for the sections of Chapter 2, and to check grammar in Sections 2.1 and 2.3. You wrote the chapter and reviewed every change. Your university asks candidates to declare AI use in the thesis.",
+        "question": "What do you write?",
+        "options": [
+          {"text": "Nothing, because it was only structure and grammar.", "right": false,
+           "feedback": "Your university asks for a declaration, and structure and grammar are both uses. A short, exact statement covers it."},
+          {"text": "Write: \"Generative AI was used in the preparation of this thesis.\"", "right": false,
+           "feedback": "True, and too vague to help a reader. It leaves out which tool, what it did and where. For papers, COPE asks authors to disclose how the tool was used and which tool was used."},
+          {"text": "Write: \"I used [tool and version] to suggest an order for the sections of Chapter 2 and to check grammar in Sections 2.1 and 2.3. I reviewed every suggestion and I am responsible for the content.\"", "right": true,
+           "feedback": "It names the tool, the tasks and the places, and it says who is responsible. If your university sets the wording, use its wording."},
+          {"text": "List the AI tool as a co-author of the paper that comes from Chapter 2.", "right": false,
+           "feedback": "COPE's position is that AI tools cannot be listed as authors, because they cannot take responsibility for the work. Disclose the tool in the methods section, or where the journal asks for it."}
+        ]
+      }
+    },
+    {
+      "id": "part4", "outcome": "o4", "title": "Agree it with your advisors",
+      "body": [
+        {"p": "The Code asks researchers to {q:code|provide guidance and mentorship on responsible research conduct to other researchers or research trainees under their supervision}, so your advisors have a part in this. TEQSA's tips ask researchers to help grow a culture of integrity in research students {q:teqsa-tips|by promoting open and honest discussions about the appropriate use of AI tools}."},
+        {"p": "Raise it early. Bring the university rule you found, the tools you want to use and the tasks you want them for."},
+        {"p": "Then keep a short record as you go: the date, the tool and the task. You will need it when you write your statement."}
+      ],
+      "sources": ["code", "teqsa-tips", "teqsa-students"],
+      "activity": {
+        "id": "a4", "kind": "choice", "title": "Activity 4: week three",
+        "scenario": "It is week three. Your advisors have not mentioned AI. You have started using a tool to summarise the papers you read.",
+        "question": "What do you do?",
+        "options": [
+          {"text": "Keep going. If they have not raised it, it must be fine.", "right": false,
+           "feedback": "Your university's rules apply whether or not your advisors have mentioned them. TEQSA warns that using AI against your institution's rules can result in a finding of academic misconduct. Raise it yourself."},
+          {"text": "Stop using AI for the whole degree, to be safe.", "right": false,
+           "feedback": "You could, and you would still not know what your university allows or what your discipline expects. One conversation with your advisors answers both."},
+          {"text": "Put it on the agenda for your next meeting, and bring a one-page plan.", "right": true,
+           "feedback": "You bring the rule, your tools and your tasks, and you leave with something agreed that you can write down. The next section has the page."},
+          {"text": "Ask other candidates what they do, and follow that.", "right": false,
+           "feedback": "Other candidates may be in a different discipline or under a different funder, and TEQSA notes that rules might be different in various disciplines. Check with your own advisors."}
+        ]
+      }
+    }
+  ],
+
+  "plan": {
+    "title": "Your AI use plan",
+    "lead": "Fill in the two boxes and the plan below fills in as you type. Copy it, paste it into your own document and finish it there. Then take it to your advisors.",
+    "fields": [
+      {"id": "tools", "label": "Tools I want to use", "max": 300},
+      {"id": "tasks", "label": "What I want to use them for", "max": 400}
+    ],
+    "empty": "not found yet",
+    "lines": [
+      "AI use plan",
+      "Candidate:",
+      "Advisors:",
+      "Date agreed:",
+      "",
+      "1. Where my university's rule is: {rule}",
+      "2. Tools I plan to use: {tools}",
+      "3. What I will use them for: {tasks}",
+      "4. What stays out of public tools: personal information about participants, anything under a confidentiality agreement, and other people's work unless they agree.",
+      "5. How I check: I confirm that each reference exists and says what the tool said, and I review every output before it goes into my work.",
+      "6. My record: the date, the tool and the task, kept with my research records.",
+      "7. How I say it: a statement that names the tool, the tasks and the sections, in the wording my university and each journal ask for.",
+      "8. When we look at this again: at each milestone, and when a rule changes."
+    ]
+  },
+
+  "check": {
+    "title": "Check: eight questions",
+    "lead": "There are two questions for each part. Choose an answer for each one, then press Check my answers. You can change an answer and check again.",
+    "questions": [
+      {"part": "part1", "outcome": "o1", "q": "An AI tool gives you a reference with a DOI. What shows that the paper exists?",
+       "options": [
+         {"text": "The DOI opens the paper at doi.org, and your library search finds the same title.", "right": true, "feedback": "Both checks happen in places the tool did not write."},
+         {"text": "The reference has a volume, an issue and page numbers.", "right": false, "feedback": "Those are layout. They show nothing about whether the paper exists, so look it up yourself."},
+         {"text": "The tool confirms the reference when you ask it again.", "right": false, "feedback": "That answer is another output of the same tool, and it needs the same check."}
+       ]},
+      {"part": "part1", "outcome": "o1", "q": "You found the paper and it is real. What is left to check before you cite it?",
+       "options": [
+         {"text": "Nothing. It exists, so it can be cited.", "right": false, "feedback": "A real paper can be cited for something it does not say. Read it first."},
+         {"text": "That the paper says what the tool said it says.", "right": true, "feedback": "You are accountable for what you publish, so cite what you have read."},
+         {"text": "That the reference is in your referencing style.", "right": false, "feedback": "Style can wait. Check what the paper says first."}
+       ]},
+      {"part": "part2", "outcome": "o2", "q": "Which of these stays out of a public AI tool?",
+       "options": [
+         {"text": "A paragraph of your own draft, with nothing confidential in it.", "right": false, "feedback": "This is usually fine under your university's rule. One of the other options holds personal information."},
+         {"text": "Your own code, with no data in it.", "right": false, "feedback": "Code with no data in it holds no personal information. One of the other options does."},
+         {"text": "Interview transcripts with participants' names.", "right": true, "feedback": "Names make it personal information. The OAIC recommends that organisations do not enter personal information into publicly available generative AI tools."}
+       ]},
+      {"part": "part2", "outcome": "o2", "q": "NHMRC's policy gives its applicants and reviewers a principle for anything they enter into a generative AI tool. What is it?",
+       "options": [
+         {"text": "Assume it is deleted when you close the session.", "right": false, "feedback": "NHMRC's policy says the model may store, process or integrate what you enter."},
+         {"text": "Assume it could be made public.", "right": true, "feedback": "That is principle P1.2 of the policy. Use it as a test for anything you are about to paste."},
+         {"text": "Assume it is private if you pay for the tool.", "right": false, "feedback": "NHMRC's policy warns that assumptions about a model's confidentiality may become quickly invalid or outdated. Check the tool's privacy options and your university's guidelines."}
+       ]},
+      {"part": "part3", "outcome": "o3", "q": "Under COPE's position, can an AI tool be listed as an author of a paper?",
+       "options": [
+         {"text": "Yes, if it wrote more than half of the text.", "right": false, "feedback": "The amount of text does not change it. COPE's position is that an AI tool cannot be listed as an author."},
+         {"text": "Yes, if the journal has no rule against it.", "right": false, "feedback": "COPE's position has no such exception: an AI tool cannot be listed as an author. Read the journal's own rule as well."},
+         {"text": "No. It cannot take responsibility for the work.", "right": true, "feedback": "That is COPE's reason. The authors are fully responsible for the content, including the parts a tool produced."}
+       ]},
+      {"part": "part3", "outcome": "o3", "q": "Which statement tells a reader most about how you used AI?",
+       "options": [
+         {"text": "\"I used [tool and version] to check grammar in Chapters 3 and 4. I reviewed every change.\"", "right": true, "feedback": "It says which tool, what for, where, and who checked."},
+         {"text": "\"AI tools were used in this work.\"", "right": false, "feedback": "A reader cannot tell which tool, what it did or where."},
+         {"text": "No statement, because the tool only checked grammar.", "right": false, "feedback": "No statement tells a reader nothing. TEQSA's advice is to be upfront about the use of AI tools, in accordance with the policies that apply to you."}
+       ]},
+      {"part": "part4", "outcome": "o4", "q": "When do you agree your use of AI with your advisors?",
+       "options": [
+         {"text": "When you submit the thesis.", "right": false, "feedback": "By then you cannot change how you worked. Raise it early."},
+         {"text": "Only if a problem comes up.", "right": false, "feedback": "Then your first conversation about AI is also a conversation about a problem. Raise it early."},
+         {"text": "Early, and again at each milestone.", "right": true, "feedback": "You get a plan to follow and a record to point to."}
+       ]},
+      {"part": "part4", "outcome": "o4", "q": "A friend at another university drafts whole sections with AI, and their advisor approved it. Does that settle what you can do?",
+       "options": [
+         {"text": "Yes. The rules are the same across Australia.", "right": false, "feedback": "TEQSA's advice to students says that what is allowed depends on your university or college's policies, and that rules might be different in various disciplines."},
+         {"text": "No. Rules differ between universities and disciplines, so you check your own.", "right": true, "feedback": "Your university's rule and your own advisors settle it for you."},
+         {"text": "Yes, because an advisor approved it.", "right": false, "feedback": "That advisor approved it for that candidate, under that university's rule. Ask your own advisors."}
+       ]}
+    ]
+  },
+
+  "sources_section": {
+    "title": "Sources and review",
+    "lead": "Every rule and quotation in this module comes from one of the pages below. Each page was opened and read on 23 December 2026.",
+    "watch_title": "Also watched",
+    "watch_lead": "No rule in the module comes from these two pages. A change on either one starts a review.",
+    "review_title": "Review",
+    "dated_label": "Date on the source:",
+    "read_label": "Read:",
+    "used_label": "Used for:"
+  },
+
+  "sources": [
+    {"id": "nhmrc", "short": "NHMRC policy",
+     "name": "NHMRC, Policy on Use of Generative Artificial Intelligence in Grant Applications and Peer Review",
+     "url": "https://www.nhmrc.gov.au/about-us/resources/policy-use-generative-artificial-intelligence",
+     "dated": "28 April 2026, revised policy", "read": "23 December 2026",
+     "used": "What these tools can get wrong, human review, what may become public, and the rule for grant applicants. The policy is written for NHMRC grant applicants and peer reviewers.",
+     "passages": [
+       "Information provided to GenAI may become public and be accessed by unspecified third parties; the model may store, process, or integrate the inputs into its learning.",
+       "Given the rapidly evolving nature of AI, any assumptions about confidentiality of a model may become quickly invalid or outdated.",
+       "NHMRC considers the following uses of GenAI appropriate: by applicants in the preparation of grant applications",
+       "P1.2 Assume anything entered into a GenAI tool could be made public.",
+       "P1.3 Only use the minimum information necessary when interacting with GenAI tools.",
+       "P2.1 All outputs must be reviewed by a human.",
+       "P2.4 Be aware that GenAI can produce convincing but inaccurate content.",
+       "R2. Understand the technical, ethical and security implications regarding privacy, confidentiality and intellectual property rights. Check, for example, your institutional guidelines, the privacy options of the tools, who is managing the tool (public or private institutions, companies, etc.), where the tool is running and implications for any information uploaded.",
+       "R4. Applicants (and their Administering Institutions) must certify that all information provided in their applications is accurate and are accountable for any misinformation and factual errors more broadly, including those resulting from the use of GenAI in their applications."
+     ]},
+    {"id": "teqsa-tips", "short": "TEQSA 10 tips",
+     "name": "TEQSA, Using generative AI in research: 10 tips",
+     "url": "https://www.teqsa.gov.au/sites/default/files/2023-08/using-generative-AI-in-research-10-tips.pdf",
+     "dated": "August 2023", "read": "23 December 2026",
+     "used": "Accountability, disclosure, other people's intellectual property, sensitive data, data security, the requirements of publishers and funders, and open discussion.",
+     "passages": [
+       "Understand that you, as the researcher, remain accountable for what you publish.",
+       "Understand how your institution's research integrity and data security frameworks apply to the use of AI tools.",
+       "Be upfront about the use of AI tools in your research, in accordance with relevant policies and procedures.",
+       "Seek to understand the intellectual property implications, to you and others, of uploading content to a third-party platform.",
+       "Remember that some types of information, such as sensitive patient data, should never be uploaded to commercial external platforms.",
+       "Make sure you understand the requirements of scholarly publishers and funding bodies.",
+       "Help grow a culture of integrity in Higher Degree by Research students, by promoting open and honest discussions about the appropriate use of AI tools."
+     ]},
+    {"id": "teqsa-students", "short": "TEQSA advice for students",
+     "name": "TEQSA, Artificial intelligence: advice for students",
+     "url": "https://www.teqsa.gov.au/students/artificial-intelligence-advice-students",
+     "dated": "Last updated 29 July 2024", "read": "23 December 2026",
+     "used": "Your institution's rules come first, and rules can differ by institution and by discipline.",
+     "passages": [
+       "It's important to understand that, depending on your university or college's policies, using AI as part of your studies may be restricted or banned.",
+       "Use of AI in a way that is not consistent with your institution's rules can result in a finding of academic misconduct.",
+       "Because rules might be different in various disciplines, it's best to make sure you understand the expectations for each assessment task."
+     ]},
+    {"id": "teqsa-about", "short": "TEQSA, About us",
+     "name": "TEQSA, About us",
+     "url": "https://www.teqsa.gov.au/about-us",
+     "dated": "No date on the page", "read": "23 December 2026",
+     "used": "What TEQSA is.",
+     "passages": [
+       "We're Australia's independent quality assurance and regulatory agency for higher education"
+     ]},
+    {"id": "cope", "short": "COPE position",
+     "name": "Committee on Publication Ethics, Authorship and AI tools (COPE position)",
+     "url": "https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools",
+     "dated": "Last reviewed 13 February 2023", "read": "23 December 2026",
+     "used": "AI tools and authorship, what authors must disclose, and who is responsible for a paper.",
+     "passages": [
+       "AI tools cannot be listed as an author of a paper.",
+       "AI tools cannot meet the requirements for authorship as they cannot take responsibility for the submitted work.",
+       "Authors who use AI tools in the writing of a manuscript, production of images or graphical elements of the paper, or in the collection and analysis of data, must be transparent in disclosing in the Materials and Methods (or similar section) of the paper how the AI tool was used and which tool was used.",
+       "Authors are fully responsible for the content of their manuscript, even those parts produced by an AI tool, and are thus liable for any breach of publication ethics."
+     ]},
+    {"id": "code", "short": "Australian Code",
+     "name": "NHMRC, ARC and Universities Australia, Australian Code for the Responsible Conduct of Research 2018",
+     "url": "https://www.nhmrc.gov.au/about-us/publications/australian-code-responsible-conduct-research-2018",
+     "dated": "2018", "read": "23 December 2026",
+     "used": "Accurate citation, research records, approvals, and the guidance supervisors give. The passages are responsibilities R15, R17, R22 and R27, in the PDF linked from this page.",
+     "passages": [
+       "R15 Provide guidance and mentorship on responsible research conduct to other researchers or research trainees under their supervision and, where appropriate, monitor their conduct.",
+       "R17 Comply with the relevant laws, regulations, disciplinary standards, ethics guidelines and institutional policies related to responsible research conduct. Ensure that appropriate approvals are obtained prior to the commencement of research, and that conditions of any approvals are adhered to during the course of research.",
+       "R22 Retain clear, accurate, secure and complete records of all research including research data and primary materials.",
+       "R27 Cite and acknowledge other relevant work appropriately and accurately."
+     ]},
+    {"id": "oaic", "short": "OAIC guidance",
+     "name": "Office of the Australian Information Commissioner, Guidance on privacy and the use of commercially available AI products",
+     "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products",
+     "dated": "Published 21 October 2024, updated 17 January 2025", "read": "23 December 2026",
+     "used": "Personal and sensitive information. The guidance is written for organisations.",
+     "passages": [
+       "As a matter of best practice, the OAIC recommends that organisations do not enter personal information, and particularly sensitive information, into publicly available generative AI tools, due to the significant and complex privacy risks involved."
+     ]},
+    {"id": "doi", "short": "doi.org",
+     "name": "DOI Foundation, doi.org",
+     "url": "https://www.doi.org/",
+     "dated": "No date on the page", "read": "23 December 2026",
+     "used": "Where to paste a DOI. The invented DOI in Activity 1 was tried there on the same day.",
+     "passages": [
+       "This DOI cannot be found in the DOI System."
+     ]}
+  ],
+
+  "watch": [
+    {"name": "ARC, Policy on Use of Generative Artificial Intelligence in the ARC's grants programs 2026",
+     "url": "https://www.arc.gov.au/publications/policy-use-generative-artificial-intelligence-arcs-grants-programs-2026",
+     "note": "In effect from 28 April 2026. Page read 23 December 2026."},
+    {"name": "TEQSA, Gen AI knowledge hub: Gen AI and research",
+     "url": "https://www.teqsa.gov.au/guides-resources/higher-education-good-practice-hub/gen-ai-knowledge-hub/gen-ai-and-research",
+     "note": "Last updated 29 July 2026. It lists sector guidance for research. Page read 23 December 2026."}
+  ],
+
+  "review": [
+    "Last reviewed: December 2026.",
+    "Next review: December 2027, or sooner if one of these pages changes.",
+    "Why yearly: NHMRC's revised policy is dated 28 April 2026, and the ARC's 2026 policy took effect the same day.",
+    "How a review works: open each source, compare it with the passages kept in the content file, edit the file, rebuild, and run the checks."
+  ],
+
+  "about": {
+    "title": "About this sample",
+    "intro": [
+      "This page is a learning design sample by Yunshu Gao. It shows one way to build a short AI literacy module for commencing research candidates and keep it current. No university owns it or has approved it."
+    ],
+    "built_title": "How it was built",
+    "built": [
+      "It was built with AI coding tools, mainly Claude Code.",
+      "The wording, the activities, the questions, the sources and the review dates all sit in one content file. A build script turns that file into this page and into a SCORM 1.2 package, and a second script checks the result.",
+      "The content file, the scripts and the page are kept in one Git repository. A yearly update is an edit to the content file, a rebuild, the checks and a commit."
+    ],
+    "links_title": "Files",
+    "links": [
+      {"href": "_build/content.json", "text": "The content file"},
+      {"href": "files/{zip}", "text": "The SCORM 1.2 package of this module, a zip file of {zipkb} KB"},
+      {"href": "../index.html", "text": "The other sample on this site: Build a Campus Guide"}
+    ],
+    "tested_title": "What was tested",
+    "tested_lead": "Tested on 23 December 2026 in Microsoft Edge 159, driven by two scripts that sit beside the content file.",
+    "tested": [
+      "Content: 137 checks passed. Each of the 54 choices has its own feedback, each outcome has a part, an activity and two questions, and each of the 20 quotations matches a passage kept for its source.",
+      "Browser: 103 checks passed. The whole module was completed with the keyboard alone at 1280 and 375 pixels wide, and a reload brought every answer back.",
+      "Accessibility: axe-core found no violations of its WCAG 2.2 A and AA rules at 320, 375, 768 and 1280 pixels wide. That is an automated check. It does not replace a test with people who use assistive technology.",
+      "Size and privacy: the page loads 8 files from its own site, about 108 KB before compression. It makes no request to any other site and sets no cookie.",
+      "SCORM 1.2: the manifest passes the SCORM 1.2 schema files. In a stand-in runtime, scorm-again, the package reported a status of completed, a score of 100 and 17 answer lines, and it restored the answers when opened again."
+    ],
+    "not_title": "What is not done",
+    "not_done": [
+      "It has not been loaded into a learning management system. The SCORM 1.2 package was checked against the SCORM 1.2 schema files and run in a stand-in runtime only.",
+      "A research integrity expert has not reviewed the content.",
+      "No research candidate has used it, so there is no learner data.",
+      "It has not been tested with a screen reader."
+    ],
+    "map_title": "Design map",
+    "map_lead": "Each outcome is taught in one part, practised in one activity and checked by two questions.",
+    "map_head": ["By the end you can", "Taught and practised in", "Checked by"],
+    "map_part": "Part {n} and Activity {n}",
+    "map_questions": "Questions {list}",
+    "sent_title": "What a course would receive",
+    "sent": [
+      "Inside a learning management system, the package reports a status, a score out of 100 for the check, and one line for each answer. Those lines show which questions candidates get wrong, which is evidence for the next review.",
+      "In this preview nothing leaves your browser. Press the button to see what would be reported from your answers so far."
+    ],
+    "sent_in_package": "Press the button to see what this package has reported from your answers so far."
+  },
+
+  "ui": {
+    "skip": "Skip to the module",
+    "noscript_head": "The activities and the check need JavaScript.",
+    "noscript": "The reading, the plan and the sources work without it.",
+    "by_the_end": "By the end you can:",
+    "progress_title": "Your progress",
+    "steps_done": "{n} of {total} steps done",
+    "todo": "To do",
+    "done": "Done",
+    "saved_browser": "Saved in this browser.",
+    "saved_course": "Saved to your course.",
+    "saved_not": "This browser is not saving your answers. The module still works.",
+    "saved_course_not": "Your course did not confirm the save. The module still works.",
+    "part": "Part {n}: {title}",
+    "sources_for_part": "Sources for this part:",
+    "check_one": "Check my answer",
+    "check_many": "Check my answers",
+    "right": "Right.",
+    "not_yet": "Not yet.",
+    "again": "Choose again when you are ready.",
+    "none_head": "No answer yet.",
+    "none_one": "Choose one of the options, then press Check my answer.",
+    "none_q": "Choose an answer, then press Check my answers again.",
+    "no_group_head": "No group yet.",
+    "no_group": "Choose a group for this one.",
+    "sorted": "{n} of {total} are in the right group.",
+    "sorted_blank": "Items with no group yet: {n}.",
+    "sorted_notes": "There is a note under each one.",
+    "you_chose": "You chose {given}. This one goes under {right}.",
+    "result": "Your result: {n} of {total}",
+    "result_blank": "Questions with no answer yet: {n}.",
+    "go_back": "Go back to:",
+    "then": "Then change your answers here and check again.",
+    "all_right": "Every answer is right. Take your plan to your next meeting with your advisors.",
+    "plan_label": "Your plan",
+    "copy": "Copy the plan",
+    "copied": "Copied.",
+    "copy_fallback": "The plan is selected. Copy it with your keyboard.",
+    "show_sent": "Show what would be reported",
+    "clear": "Clear my answers in this browser",
+    "sent_none": "Nothing yet. Answer an activity first.",
+    "sent_status": "Status and score",
+    "sent_answers": "Answers, one line each",
+    "sent_cols": ["Item", "Answer", "Result", "Time"],
+    "sent_right": "correct",
+    "sent_wrong": "wrong",
+    "footer": "Last reviewed {reviewed}."
+  }
+}

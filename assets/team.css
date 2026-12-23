@@ -1,0 +1,27 @@
+/* Pages for the course team: design notes, teaching guide, calendars, how it is built. Same ink, type and rules as the course pages. */
+h4{font-size:1.08rem;line-height:1.25;margin:0;font-weight:720}
+.team{margin-top:3.2rem}
+.teamlinks{list-style:none;padding:0;margin-top:1.1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 3rem;max-width:none}
+.teamlinks a{font-weight:650}
+.minute{margin-top:1.1rem;padding:1.1rem 1.25rem 1.25rem;background:var(--mist);max-width:none}
+.minute ul{margin-top:.5rem;max-width:72ch}
+.decision{margin-top:1.6rem;padding-top:1rem;border-top:2px solid var(--line);max-width:none}
+.decision dl,.note dl{margin:.6rem 0 0;display:grid;gap:.8rem 3rem}
+.decision dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.note{margin-top:1.3rem;padding-top:.9rem;border-top:1px solid var(--line);max-width:none}
+.note dl{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr)}
+.decision dt,.note dt{font-weight:700}
+.decision dd,.note dd{margin:.2rem 0 0;max-width:60ch}
+.note dd ul{padding-left:1.1rem;margin:0}
+.mod-h{margin-top:2.2rem}
+/* Hidden words inside a wide table must scroll with the table, not widen the page. */
+.scroll{position:relative}
+.plan td{min-width:13.5rem}
+.plan td p+p{margin-top:.35rem}
+.plan .after{color:var(--muted)}
+.steps li+li{margin-top:.45rem}
+pre.code{overflow-x:auto;max-width:none;margin:1rem 0 0;white-space:pre}
+.teamnav{margin-top:3.2rem;border-top:2px solid var(--line);padding-top:1rem}
+.teamnav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;max-width:none;margin-top:.4rem}
+.teamnav [aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+@media (max-width:900px){.teamlinks,.decision dl,.note dl{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,36 @@
+/* The research module. The look comes from the site's look.css and page.css; these are the few parts of its own. */
+.act,.rule,.about>p,.about>ul{max-width:52rem}
+.rule label{margin-top:1rem}
+.rule input,.fields input{width:100%}
+.saved{color:var(--muted);font-size:1rem;margin-top:.5rem;min-height:1.55em}
+.steps{margin-top:.5rem;max-width:none;border-top:2px solid var(--ink)}
+.steps li{display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;justify-content:space-between;align-items:baseline;padding:.5rem 0 .55rem;border-bottom:2px solid var(--line)}
+.steps a{font-weight:650;color:var(--ink)}
+.steps .st{color:var(--muted);font-size:1rem}
+.steps li.done .st{color:var(--good);font-weight:700}
+main h3+p,main h3+ul{margin-top:.45rem}
+#stepsum{margin-top:.1rem}
+.act fieldset{margin-top:1.1rem}
+.act .opt{background:var(--paper);border:2px solid var(--line);margin-top:.45rem}
+.act .opt:hover{background:var(--paper);border-color:var(--ink)}
+.act .opt.is-right{background:var(--good-bg);border-color:var(--good)}
+.act .opt.is-not{background:var(--bad-bg);border-color:var(--bad)}
+.act .key{background:var(--paper);margin-top:.8rem;overflow-wrap:anywhere}
+.act .key p+p{margin-top:.3rem}
+.sortitem+.sortitem{margin-top:1.3rem;border-top:2px solid var(--line)}
+.groups{display:flex;flex-wrap:wrap;gap:.45rem}
+.groups .opt{margin-top:0}
+.srcline{margin-top:1.2rem;color:var(--muted);font-size:1rem;max-width:52rem}
+.fields{display:grid;gap:1rem;margin-top:1.2rem;max-width:46rem}
+.planlab{margin-top:1.4rem}
+#plantext{min-height:23rem;background:var(--mist)}
+#copied{color:var(--muted)}
+.sources{margin-top:1rem;max-width:52rem;border-top:2px solid var(--ink)}
+.sources>li{padding:.85rem 0 .95rem;border-bottom:2px solid var(--line)}
+.sources b,.sources span{display:block}
+.sources span{color:var(--muted);font-size:1rem;margin-top:.15rem;overflow-wrap:anywhere}
+.about{background:var(--mist);padding:1.5rem 1.3rem 1.7rem}
+.about .map{min-width:34rem;max-width:60rem}
+#sent table{min-width:0;max-width:40rem;margin-top:.9rem}
+@media (max-width:480px){.groups{display:grid}.act,.rule{padding-inline:.9rem}}
+#result{max-width:52rem}

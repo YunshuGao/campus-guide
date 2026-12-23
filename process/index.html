@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the course is built and kept up to date | Build a Campus Guide</title>
+<meta name="description" content="How the sample course is built from one file for each lesson, checked, and kept under version control.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/look.css">
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/team.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top on-ink"><div class="wrap top-in"><div><p class="module"><a href="../index.html">Build a Campus Guide</a></p><h1>How the course is built and kept up to date</h1></div><p class="top-side">The production process<br>behind the sample</p></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="h-source"><h2 id="h-source">One file for each lesson</h2><p class="lead">Each lesson is one text file. It holds the intention, what students can do, the word list, the tasks with their hints and checks, the likely mistakes and two notes for the course team.</p><p>A build script reads that file and makes the lab page, the SCORM 1.2 package, the lesson's place in the course package, its row on the course home and its note in the teaching guide. Nothing is typed twice, so the lab and its package cannot say different things.</p><pre class="code small" tabindex="0" aria-label="The file for lesson 3, shortened">LESSON = {
+  n: 3, title: &#x27;Style a page with CSS&#x27;, minutes: 45,
+  intention: &#x27;Change how a page looks without touching its words.&#x27;,
+  can: [
+    &#x27;Write a CSS rule with a selector, a property and a value&#x27;,
+    &#x27;Change colour, font, background and border&#x27;,
+    &#x27;Find the missing bracket or semicolon that stops a rule&#x27;,
+  ],
+  tasks: [
+    { tab: &#x27;Must do 1&#x27;, marks: 30, title: &#x27;Give the cafe menu a new look&#x27;,
+      checks: [ { head: &#x27;The heading is still navy.&#x27;,
+                  text: &#x27;Find the rule that starts with h1 and change the word navy after color.&#x27; } ],
+      wrong: [ a likely mistake, and the feedback it must get ] },
+    and three more tasks
+  ],
+  design: { online: how the lesson runs in Blackboard,
+            watch: the usual misunderstanding }
+}</pre><p class="muted">The file for lesson 3, shortened.</p></section><section aria-labelledby="h-checks"><h2 id="h-checks">The checks that run before anything is published</h2><ul><li>Every task in the 11 code labs is run in a browser by a script. The starting code must fail, the model answer must pass, and each likely mistake must get the feedback written for it. That is 44 tasks, 185 checks and 74 likely mistakes.</li><li>Each SCORM package is checked against the SCORM 1.2 rule files. The package for lessons 9 and 10 was also run by script in scorm-again, an open-source SCORM runtime that stands in for an LMS: the mark, the place and the answers are sent, and they come back after closing.</li><li>The course package is checked against the Common Cartridge 1.1 rule files, and the question files against the rules Blackboard publishes for uploading questions.</li><li>Pages are tested with the axe accessibility checker, by keyboard alone, and at 320, 768 and 1280 pixels wide.</li><li>The outcome map in the design notes is checked against the 40 test questions. If a question moves, the build stops.</li></ul><p>These checks cannot tell whether a real student understands a sentence. A test with a screen reader by a person and a trial with first-year students are still to do.</p></section><section aria-labelledby="h-rules"><h2 id="h-rules">Rules every page follows</h2><p class="lead">The rules were written down before the first page was built, so that 15 lessons and five tools look and read like one course.</p><ul><li>Plain Australian English in short sentences. No exclamation marks, and no "simply", "just" or "easy".</li><li>The same word for the same thing in every lesson: page, heading, tag, rule, function, variable, sign, press.</li><li>Feedback says what happened, why, and what to try next.</li><li>The wrong options in a question are real misunderstandings, and the feedback answers that misunderstanding.</li><li>The two Must do tasks are written so that a beginner can finish them in about ten minutes.</li><li>Colour is never the only signal. Parts also carry a number and a word, and right and wrong are also said in words.</li><li>Every page works by keyboard, shows where the focus is, and fits a screen 320 pixels wide.</li><li>One look: a white page, navy ink, one yellow for buttons, and one typeface, Atkinson Hyperlegible Next.</li></ul></section><section aria-labelledby="h-versions"><h2 id="h-versions">Changes and versions</h2><p class="lead">The site and its source are kept in Git. A change follows the same five steps each time.</p><ol class="steps"><li>Change the words in the lesson file.</li><li>Run the build.</li><li>Run the checks.</li><li>Read the changed pages in a browser.</li><li>Publish, with a note that says what changed and why.</li></ol><div class="scroll" tabindex="0" role="region" aria-label="Record of changes"><table><caption>Record of changes</caption><thead><tr><th scope="col">Date</th><th scope="col">What changed</th></tr></thead><tbody><tr><th scope="row">22 December 2026</th><td>First version: the course home, 11 code labs, three tests, lessons 9 and 10 in six steps, and the files for Blackboard.</td></tr><tr><th scope="row">23 December 2026</th><td>Added four pages for the course team: the design notes, the teaching guide, the calendar plans and this page. Linked the storyboard and the video editing kit. Corrected the course home in three places: the video is a draft with a computer voice, the course package holds the pages, tests and discussion topics, and lab marks are not part of the 100 points. Added a second sample, a module on generative AI for new research candidates.</td></tr></tbody></table></div></section><section aria-labelledby="h-ai"><h2 id="h-ai">Where AI was used</h2><p>The pages were built and tested with Claude Code, an AI coding tool, working from the classroom unit and its design decisions. The sequence of lessons, the three levels of task and the use of a first test to set each student's next step come from that unit.</p><p>The checks above are scripts that pass or fail. They do not depend on what the tool says about its own work.</p></section><nav class="teamnav" aria-label="Pages for the course team"><h2>Pages for the course team</h2><ul><li><a href="../design/index.html">How the course was designed</a></li><li><a href="../teach/index.html">Teaching guide</a></li><li><a href="../calendars/index.html">One course, three calendars</a></li><li><a href="../process/index.html" aria-current="page">How the course is built and kept up to date</a></li><li><a href="../research-ai/index.html">A second sample: generative AI in a research degree</a></li><li><a href="../index.html">Course home</a></li></ul></nav>
+</main>
+<footer class="wrap foot"><p>Build a Campus Guide: 15 lessons in web development. A learning design sample by Yunshu Gao.</p><p><a href="../index.html">Course home</a></p></footer>
+</body>
+</html>

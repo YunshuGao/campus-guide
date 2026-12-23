@@ -71,7 +71,7 @@
       } else if (q.type === 'MAT') {
         good = 0; q.pairs.forEach(function (p, k) { if (document.getElementById('q' + (i + 1) + 'm' + k).value === p[1]) good++; });
         if (!q.pairs.some(function (p, k) { return document.getElementById('q' + (i + 1) + 'm' + k).value; })) blank++;
-        ok = good === q.pairs.length; text = (ok ? '' : good + ' of ' + q.pairs.length + ' pairs are right. ') + esc(q.feedback || '');
+        ok = good === q.pairs.length; text = (ok ? '' : good + ' of ' + q.pairs.length + (good === 1 ? ' pairs is right. ' : ' pairs are right. ')) + esc(q.feedback || '');
       }
       marks[i] = ok;
       if (ok) { right++; if (q.again) aRight++; }
